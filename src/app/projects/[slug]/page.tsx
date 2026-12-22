@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getProjectVisuals } from "@/data/project-visuals";
+import { getProjectVisuals, getScreenNote } from "@/data/project-visuals";
 import { notes, projects } from "@/lib/content-data";
 
 export function generateStaticParams() {
@@ -35,8 +35,9 @@ export default async function ProjectDetail({ params }: { params: Promise<{ slug
   if (!project) notFound();
 
   const visuals = getProjectVisuals(slug);
-  const diagrams = visuals.filter((visual) => visual.kind === "diagram");
+  const wideVisuals = visuals.filter((visual) => visual.kind !== "screen");
   const screens = visuals.filter((visual) => visual.kind === "screen");
+  const screenNote = getScreenNote(slug);
   const relatedNotes = notes.filter((note) => note.relatedProject?.slug === slug);
   const links = [
     ...(project.githubUrl ? [{ label: "GitHub", href: project.githubUrl }] : []),
@@ -93,7 +94,7 @@ export default async function ProjectDetail({ params }: { params: Promise<{ slug
           <p key={paragraph} className="mt-3 text-base leading-8 text-stone-700">{paragraph}</p>
         ))}
         {visuals.length > 0 && <div className="mt-6 space-y-6">
-          {diagrams.map((visual) => (
+          {wideVisuals.map((visual) => (
             <figure key={visual.src}>
               <Image
                 src={visual.src}
@@ -107,20 +108,23 @@ export default async function ProjectDetail({ params }: { params: Promise<{ slug
             </figure>
           ))}
           {screens.length > 0 && (
-            <div className="grid grid-cols-3 gap-3 sm:gap-6">
-              {screens.map((visual) => (
-                <figure key={visual.src}>
-                  <Image
-                    src={visual.src}
-                    alt={visual.alt}
-                    width={visual.width}
-                    height={visual.height}
-                    sizes="(min-width: 768px) 240px, 33vw"
-                    className="h-auto w-full rounded-lg"
-                  />
-                  <figcaption className="mt-2 text-sm text-stone-600">{visual.caption}</figcaption>
-                </figure>
-              ))}
+            <div>
+              <div className="grid grid-cols-3 gap-3 sm:gap-6">
+                {screens.map((visual) => (
+                  <figure key={visual.src}>
+                    <Image
+                      src={visual.src}
+                      alt={visual.alt}
+                      width={visual.width}
+                      height={visual.height}
+                      sizes="(min-width: 768px) 240px, 33vw"
+                      className="h-auto w-full rounded-lg"
+                    />
+                    <figcaption className="mt-2 text-sm text-stone-600">{visual.caption}</figcaption>
+                  </figure>
+                ))}
+              </div>
+              {screenNote && <p className="mt-3 text-sm text-stone-600">{screenNote}</p>}
             </div>
           )}
         </div>}
