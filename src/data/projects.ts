@@ -97,7 +97,7 @@ export const projects: Project[] = [
     slug: "warehouse-fire-anomaly-monitor",
     title: "창고 화재·이상 징후 감지 시스템",
     org: "캡스톤 프로젝트",
-    period: "2026.03 - 2026.07",
+    period: "2026.03 - 2026.06 (9월 발표)",
     summary: "라즈베리파이로 읽은 가스·불꽃 센서 값을 서버에 모으고, 평소와 다르면 앱에 경고를 띄웁니다.",
     role: "팀장. 센서 수집, 서버, 앱 개발",
     tech: ["Raspberry Pi", "Python", "Flask", "SQLite", "scikit-learn", "React Native", "AWS EC2"],
