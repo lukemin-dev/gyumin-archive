@@ -94,9 +94,9 @@ export default function MarkdownBody({ content }: MarkdownBodyProps) {
 
     if (line.startsWith("## ")) {
       blocks.push(
-        <h3 key={blocks.length} className="pt-4 text-xl font-bold text-stone-950">
+        <h2 key={blocks.length} className="pt-4 text-xl font-bold text-stone-950">
           {inlineMarkdown(line.slice(3))}
-        </h3>,
+        </h2>,
       );
       index += 1;
       continue;
@@ -104,9 +104,9 @@ export default function MarkdownBody({ content }: MarkdownBodyProps) {
 
     if (line.startsWith("### ")) {
       blocks.push(
-        <h4 key={blocks.length} className="pt-2 text-lg font-semibold text-stone-950">
+        <h3 key={blocks.length} className="pt-2 text-lg font-semibold text-stone-950">
           {inlineMarkdown(line.slice(4))}
-        </h4>,
+        </h3>,
       );
       index += 1;
       continue;
