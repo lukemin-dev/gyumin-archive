@@ -257,7 +257,7 @@ def build_resume(output_path: Path) -> None:
         title="이규민 이력서",
         author="Lee Gyumin",
         subject="Backend Cloud Automation Engineer Resume",
-        keywords="Backend, Cloud, Automation, Python, Java, AWS, ROS2, LiDAR",
+        keywords="Backend, Cloud, Automation, Python, Java, PostgreSQL, AWS",
         pageCompression=1,
     )
     frame = Frame(doc.leftMargin, doc.bottomMargin, doc.width, doc.height, id="resume", showBoundary=0)
@@ -267,20 +267,21 @@ def build_resume(output_path: Path) -> None:
         Paragraph("이규민", styles["name"]),
         Paragraph("BACKEND · SYSTEM INTEGRATION · AUTOMATION", styles["headline"]),
         Paragraph('<link href="mailto:lgmlgm227@naver.com">lgmlgm227@naver.com</link> | <link href="https://github.com/lukemin-dev">github.com/lukemin-dev</link> | <link href="https://gyumin-archive.vercel.app">gyumin-archive.vercel.app</link>', styles["contact"]),
-        Paragraph("금호타이어 생산연구IT 인턴으로 일하며 Python과 Java로 시스템 연동과 업무 자동화를 구현하고 있습니다. 한국생산기술연구원에서는 촬영 누락을 점검했고, 일본 Crosslink에서는 데이터 처리와 보고서를 자동화했습니다.", styles["summary"]),
+        Paragraph("금호타이어 생산연구IT 인턴으로 사내 시스템의 DB 전환과 업무 자동화를 맡았습니다. 한국생산기술연구원에서는 촬영 누락을 점검했고, 일본 Crosslink에서는 데이터 처리와 보고서를 자동화했습니다.", styles["summary"]),
     ]
     story.extend(section("Experience", styles))
     entries = [
-        ("금호타이어", "생산·연구IT 인턴", "2026.09 - 현재", [
+        ("금호타이어", "생산·연구IT 인턴", "2026.09 - 2026.12", [
+            "품질문서관리시스템 DB를 MSSQL에서 PostgreSQL로 전환. 11개 메뉴 중 6개의 SQL 전환·검증 담당, 2026.11 운영 반영",
             "인사 DB·그룹웨어·PLM 사용자를 대조하고 License·Role 회수, 계정 비활성화와 결과 이메일 통보를 구현",
             "KCEM의 담당 범위 MSSQL 쿼리를 PostgreSQL로 전환하며 조회 결과·화면 연계 항목 점검",
             "담당자와 MES·POP 현장에 동행해 생산 7개 공정의 작업지시·LOT·검사정보 흐름 확인"]),
         ("한국생산기술연구원", "현장실습 인턴", "2026.07 - 2026.08", [
             "농산물 자동선별 시스템 촬영 누락을 센서 감지 → PLC 입출력 → 카메라 트리거 순으로 점검",
-            "LR-Z 응답시간 50ms → 10ms 및 PLC 출력 조건 조정 후 양파 8,092개 플래시 작동·데이터 기록 확인 (AI 정확도와 구분)"]),
+            "LR-Z 응답시간 50ms → 10ms 및 PLC 출력 조건 조정 후 양파 8,092개 플래시 작동·데이터 기록 확인"]),
         ("Crosslink", "소프트웨어 자동화 인턴 · 일본", "2026.01 - 2026.02", [
             "Python으로 GSC·Google Sheets·Gemini API를 연결해 수집·정제·우선순위 산정·리포트 생성 자동화",
-            "입력 검증·재시도·체크포인트 구현. 자동 실행 약 10초 기록은 사람의 검토·수정 시간 제외"]),
+            "입력 검증·재시도·체크포인트 구현. 보고서 생성까지 자동 실행 약 10초(사람 검토 시간 별도)"]),
     ]
     for company, role, period, items in entries:
         block=entry_header(company,role,period,"",styles)
@@ -288,12 +289,12 @@ def build_resume(output_path: Path) -> None:
         story.append(KeepTogether(block));story.append(Spacer(1,2*mm))
     story.extend(section("Selected Projects",styles))
     for title,role,period,url,items in [
-        ("Java Socket 실시간 통신", "수업 경험·현재 공개 구현", "2023.10 - 2023.12", "https://github.com/lukemin-dev/multichat-java", [
-            "4바이트 길이 헤더·반복 수신·스레드 풀 기반 세션 처리와 이벤트 로그 (현재 공개 코드 기준)",
-            "2026.10.07 공개 코드 단위 테스트 3개 통과: 메시지 왕복, 분할 입력, 초과 길이 거부. 실제 네트워크 부하 검증과 구분"]),
+        ("Java Socket 실시간 통신", "수업 프로젝트 · 2026년 재구현", "2023.10 - 2023.12", "https://github.com/lukemin-dev/multichat-java", [
+            "4바이트 길이 헤더·반복 수신·스레드 풀 기반 세션 처리와 이벤트 로그",
+            "단위 테스트 3개로 메시지 왕복, 분할 입력, 초과 길이 거부 확인"]),
         ("센서 데이터 기반 이상 징후 모니터링", "센서·서버·모바일 연동", "2026.03 - 2026.07", "https://github.com/lukemin-dev/warehouse-fire-anomaly-monitor", [
             "Raspberry Pi에서 2초 주기 수집, Flask·SQLite·Isolation Forest·모바일 앱 연동 및 AWS EC2 배포",
-            "센서값 변경 후 저장·판정·그래프·경고 이력 반영 확인. 실제 화재 성능·안전 인증을 받은 시스템이 아닌 시제품"]),
+            "센서값 변경 후 저장·판정·그래프·경고 이력까지 반영되는 것을 확인한 시제품"]),
     ]:
         block=entry_header(title,role,period,"",styles,url=url)
         block.extend(bullet(item,styles) for item in items)
@@ -310,7 +311,7 @@ def build_resume(output_path: Path) -> None:
     story.extend(entry_header("대학생 청소년교육지원사업","학습 멘토","총 294.5시간","",styles))
     story.append(bullet("294.5시간 영어 학습지도·멘토링. 학생의 이해 수준에 맞춰 설명하고, 체험활동과 꾸준한 지도로 질문할 수 있는 관계 형성",styles))
     story.append(Spacer(1,2*mm))
-    story.append(Paragraph("2026.10.18 업데이트",styles["org"]))
+    story.append(Paragraph("2026.12.22 업데이트",styles["org"]))
 
     doc.build(story)
 

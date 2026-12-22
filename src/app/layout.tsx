@@ -6,7 +6,7 @@ import "./globals.css";
 
 const siteUrl = "https://gyumin-archive.vercel.app";
 const siteDescription =
-  "금호타이어 생산연구IT 인턴 이규민의 포트폴리오. 시스템 연동, 제조 현장 검증, AI 업무 자동화 경험을 소개합니다.";
+  "이규민의 개발 포트폴리오. DB 전환, 시스템 연동, 제조 현장 검증, AI 업무 자동화 경험을 소개합니다.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

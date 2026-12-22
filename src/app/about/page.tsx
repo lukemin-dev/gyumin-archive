@@ -59,7 +59,7 @@ export default function AboutPage() {
       {recentExperience && (
         <SectionBlock
           title="최근 현장 경험"
-          description="금호타이어 생산연구IT팀에서 시스템 연동과 자동화를 맡고 있습니다."
+          description="금호타이어 생산연구IT팀에서 DB 전환과 업무 자동화를 맡았습니다."
         >
           <div className="rounded-2xl border border-stone-300 bg-[#e7efe9] p-6">
             <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">

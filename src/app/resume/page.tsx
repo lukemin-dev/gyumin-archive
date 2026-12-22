@@ -8,9 +8,9 @@ export const metadata = {
 };
 
 const resumeHighlights = [
-  "금호타이어 PLM 계정 회수 자동화·KCEM DB 전환",
-  "생기원 센서·PLC·카메라 촬영 누락 개선과 8,092개 확인",
-  "Crosslink API 연동·리포트 자동화 (사람 검토 시간 별도)",
+  "금호타이어 품질문서관리시스템 PostgreSQL 전환·PLM 계정 회수 자동화",
+  "한국생산기술연구원 센서·PLC·카메라 촬영 누락 개선",
+  "Crosslink(일본) API 연동·리포트 자동화",
   "Java Socket 통신·센서 데이터 모니터링 프로젝트",
   "GPA 4.23/4.5 · 성적우수상 7학기 연속 · 멘토링 294.5시간",
 ];

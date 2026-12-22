@@ -2,9 +2,50 @@ import type { Project } from "@/types";
 
 export const projects: Project[] = [
   {
+    "slug": "edms-postgresql-migration",
+    "title": "품질문서관리시스템 PostgreSQL 전환",
+    "type": "금호타이어 · 인턴",
+    "period": "2026.10 - 2026.11",
+    "theme": "화면과 업무 흐름은 그대로 두고 MSSQL을 PostgreSQL로 전환",
+    "role": "11개 메뉴 중 6개의 SQL 전환과 검증",
+    "scope": "인턴 2명이 메뉴를 나눠 진행했고, 데이터 이관은 인프라 담당자가 맡았습니다.",
+    "details": [
+      "메뉴에서 SQL까지 호출 경로를 따라가며 전환할 쿼리 정리",
+      "문자열 결합·빈 값·날짜·재귀 쿼리를 PostgreSQL에 맞게 수정",
+      "같은 조건으로 두 DB를 조회해 건수와 주요 항목 대조"
+    ],
+    "problem": "품질문서관리시스템의 DB를 MSSQL에서 PostgreSQL로 바꿔야 했습니다. 화면과 업무 처리 방식은 그대로 두는 것이 조건이어서, 쿼리가 실행되는 것만으로는 부족하고 같은 조건에서 전환 전과 같은 결과가 나와야 했습니다.",
+    "myContribution": [
+      "메뉴에서 SQL까지 호출 경로를 따라가며 전환할 쿼리 정리",
+      "문자열 결합, 빈 값, 날짜, 재귀 쿼리를 PostgreSQL에 맞게 수정",
+      "공장·기간·검색 조건을 맞춰 두 DB를 조회하고 건수와 주요 항목 대조",
+      "차이가 난 항목과 조치 내용을 기록해 결과 보고서로 정리"
+    ],
+    "bottleneck": "같은 조건으로 조회했는데 두 DB의 건수가 다르게 나오는 경우가 있었습니다. 결과만 맞추려고 조건을 고치면 정상 쿼리를 잘못 바꿀 수 있었습니다.",
+    "solution": "문서 키를 기준으로 양쪽에 모두 있는 문서와 한쪽에만 있는 문서를 먼저 나눴습니다. 양쪽에 있는 문서는 본문, 삭제 상태, 첨부 정보를 비교했습니다. 일부 차이는 쿼리가 아니라 이관 시점과 원천 자료에서 생긴 것이어서, 고칠 SQL과 데이터 차이를 구분해 기록했습니다.",
+    "result": "맡은 6개 메뉴의 SQL 전환과 검증을 마쳤고, 시스템은 2026년 11월 운영에 반영됐습니다.",
+    "validation": [
+      "같은 조회 조건에서 전환 전후의 건수와 주요 항목 비교",
+      "검색·등록·수정·삭제를 주요 화면에서 직접 확인"
+    ],
+    "retrospective": "다음에는 메뉴별 시험 자료와 기대 결과를 초기에 정해 두고 비교를 반복하기 쉽게 만들고 싶습니다. 이번에는 기존 동작을 유지하는 데 집중해 성능은 따로 재지 않았습니다. 자주 쓰는 쿼리의 실행 계획을 전환 전후로 비교하는 일이 남아 있습니다.",
+    "interviewPoints": [
+      "건수가 다를 때 SQL 오류와 데이터 차이를 나눈 기준",
+      "MSSQL과 PostgreSQL의 비교 방식 차이",
+      "기존 화면과 업무 흐름을 유지하면서 검증한 방법"
+    ],
+    "techContext": "Java, Spring, MyBatis로 된 기존 구조는 유지하고 SQL만 바꿨습니다. 문법을 바꾸는 것만으로 끝나지 않는 부분이 있었습니다. MSSQL은 기본 설정에서 대소문자와 끝 공백을 구분하지 않고 비교하지만 PostgreSQL은 구분합니다. 현재 시각도 PostgreSQL의 CURRENT_TIMESTAMP는 트랜잭션이 시작된 시각을 돌려줍니다. 계층 조회에는 WITH RECURSIVE가 필요했습니다.",
+    "shortProblem": "화면과 업무 흐름을 유지한 채 DB를 바꿔야 했습니다.",
+    "shortAction": "메뉴별로 SQL을 전환하고 두 DB의 조회 결과를 대조했습니다.",
+    "shortResult": "SQL을 바꾸고 두 DB의 조회 결과를 대조해 검증했으며, 2026년 11월 운영에 반영됐습니다.",
+    "shortQuestion": "건수가 다를 때 SQL 오류와 데이터 차이를 나눈 기준",
+    "privateCode": true,
+    "featured": true
+  },
+  {
     "slug": "plm-account-recovery",
     "title": "PLM 퇴직자 계정 자동 회수",
-    "type": "Internship Project",
+    "type": "금호타이어 · 인턴",
     "period": "2026.09 - 2026.10",
     "theme": "사용자 대조부터 권한 회수·비활성화·결과 통보까지",
     "role": "Python 기반 시스템 연동·계정 처리 구현",
@@ -22,12 +63,12 @@ export const projects: Project[] = [
     ],
     "bottleneck": "각 시스템의 정보로 동일 사용자를 식별하고 처리 결과를 확인해야 했습니다.",
     "solution": "퇴직자 조회 → 사용자 대조 → 권한 회수 → 비활성화 → 결과 통보 순서로 처리 흐름을 구현했습니다.",
-    "result": "퇴직자 조회부터 계정 처리·결과 통보까지 자동화했습니다. 처리 건수·시간 절감률은 측정 근거가 없어 제시하지 않습니다.",
+    "result": "퇴직자 조회부터 계정 처리·결과 통보까지 자동화했습니다.",
     "validation": [
       "대상 계정의 권한 회수·비활성화 결과 확인",
       "처리 결과 담당자 이메일 통보"
     ],
-    "retrospective": "정보 불일치, 일부 단계 실패, 재실행 시 중복 처리 등 운영 확대에 필요한 예외 기준을 추가 검토할 수 있습니다. 회사 내부 코드·사용자 정보·운영 화면은 공개하지 않습니다.",
+    "retrospective": "정보 불일치, 일부 단계 실패, 재실행 시 중복 처리 등 예외 상황의 처리 기준을 더 정하는 일이 남아 있습니다.",
     "interviewPoints": [
       "동일 사용자 대조 기준",
       "권한 회수와 비활성화의 차이",
@@ -44,7 +85,7 @@ export const projects: Project[] = [
   {
     "slug": "kitech-vision-plc-validation",
     "title": "센서·PLC·카메라 촬영 누락 개선",
-    "type": "Internship Project",
+    "type": "한국생산기술연구원 · 인턴",
     "period": "2026.07 - 2026.08",
     "theme": "신호 흐름을 점검하고 실제 컨베이어에서 검증",
     "role": "영상 데이터 검수·촬영 누락 점검 및 개선 참여",
@@ -61,12 +102,12 @@ export const projects: Project[] = [
     ],
     "bottleneck": "최종 이미지 누락만으로는 신호가 끊긴 구간을 알기 어려웠습니다.",
     "solution": "100개로 시험을 시작하고 약 1,500개로 범위를 넓혔습니다. LR-Z 센서 응답시간을 50ms에서 10ms로 조정하고 PLC 출력 조건을 수정했습니다.",
-    "result": "변경 후 양파 8,092개 전량의 플래시 작동과 데이터 기록을 확인했습니다. AI 분류 정확도가 아닌 촬영 관련 동작·기록 확인 수량입니다.",
+    "result": "변경 후 양파 8,092개 전량의 플래시 작동과 데이터 기록을 확인했습니다.",
     "validation": [
       "100개 시험 후 약 1,500개로 확인 범위 확대",
       "설정 변경 후 양파 8,092개 플래시 작동·데이터 기록 확인"
     ],
-    "retrospective": "8,092개는 촬영 관련 동작·기록 확인 수량입니다. 장기간 무고장이나 AI 정확도를 의미하지 않습니다. 연구기관의 내부 코드와 원본 로그는 공개하지 않습니다.",
+    "retrospective": "이미지가 없다는 결과만 보고 모델부터 의심하지 않고, 마지막으로 남은 신호부터 따라간 것이 도움이 됐습니다. 센서 응답시간과 PLC 출력 조건을 함께 바꿨기 때문에 각각의 효과를 따로 재지는 못했습니다.",
     "interviewPoints": [
       "신호 점검 순서",
       "센서 응답시간과 PLC 출력 조건 변경",
@@ -83,7 +124,7 @@ export const projects: Project[] = [
   {
     "slug": "kitech-ros2-lidar-validation",
     "title": "ROS2·LiDAR 데이터 처리 검증",
-    "type": "Industry Project",
+    "type": "한국생산기술연구원 · 학습 기록",
     "period": "2026.07 - 2026.08.14",
     "theme": "ROS2 통신 격리·TF 제어·공개 LiDAR 데이터 재현 결과 검증",
     "details": [
@@ -109,7 +150,7 @@ export const projects: Project[] = [
       "90도 목표 회전의 최종 각도 1.554 rad와 목표 대비 오차 0.0164 rad 확인",
       "공개 Livox rosbag 6종의 재생 및 PCD 생성 결과 검수"
     ],
-    "retrospective": "공개 데이터 기반의 학습·재현 결과와 실제 장비 운용 결과를 구분해 기록했습니다. 이후 실제 센서 연동을 진행한다면 장비 연결, 시간 동기화, 좌표계 설정을 별도 검증 항목으로 관리합니다.",
+    "retrospective": "이후 실제 센서 연동을 진행한다면 장비 연결, 시간 동기화, 좌표계 설정을 별도 검증 항목으로 관리합니다.",
     "interviewPoints": [
       "ROS_DOMAIN_ID로 같은 이름의 통신을 분리하고 Domain Bridge로 연결한 방법",
       "TF 좌표 변환과 Turtlesim PID 제어를 목표 각도·오차로 확인한 기준",
@@ -128,7 +169,7 @@ export const projects: Project[] = [
       },
       {
         "label": "LiDAR 재현 범위",
-        "description": "공개 Livox rosbag 6종의 재생과 PCD 생성 결과를 검수했습니다. 실제 LiDAR 장비·JACKAL·미니카 운용은 포함하지 않습니다."
+        "description": "공개 Livox rosbag 6종의 재생과 PCD 생성 결과를 검수했습니다."
       }
     ],
     "featured": false
@@ -136,8 +177,8 @@ export const projects: Project[] = [
   {
     "slug": "seo-automation",
     "title": "AI 기반 SEO 자동화 파이프라인",
-    "type": "Internship Project",
-    "period": "2026.01-2026.02",
+    "type": "Crosslink(일본) · 인턴",
+    "period": "2026.01 - 2026.02",
     "theme": "API 연동과 오류 복구를 포함한 분석·리포트 자동화",
     "role": "Python 데이터 처리·API 연동·리포트 생성 구현",
     "scope": "SEO 데이터 수집·정제·우선순위 산정·개선 초안·보고서 생성",
@@ -155,12 +196,11 @@ export const projects: Project[] = [
     ],
     "bottleneck": "초기에는 Gemini 1.5 Pro 모델을 사용했는데, API Quota Exceeded 에러와 응답 지연이 자주 발생했습니다. 중간에 실패하면 처음부터 다시 데이터를 수집해야 해서 오히려 수작업보다 비효율적인 상황이 생겼습니다.",
     "solution": "비용과 속도 면에서 더 적합한 Gemini 1.5 Flash 모델로 전환하고, 할당량 초과 시 자동으로 재시도하거나 대체 모델을 감지하는 로직을 추가했습니다. 또한 실행 단계를 나누어 체크포인트를 저장하게 만들어, 실패해도 중간부터 다시 실행할 수 있는 구조를 만들었습니다.",
-    "result": "수작업으로 2~3일 걸리던 분석·보고 흐름을 자동화했습니다. 기록된 자동 실행은 보고서 생성까지 약 10초이며 사람의 검토·수정 시간은 제외합니다. 입력 규모·API 응답에 따라 실행시간은 달라집니다.",
+    "result": "수작업으로 2~3일 걸리던 분석·보고 흐름을 자동화했습니다. 자동 실행은 보고서 생성까지 약 10초이고, 사람이 검토하고 고치는 시간은 별도입니다.",
     "validation": [
       "수동 데이터 수집·분석·보고 범위와 자동 파이프라인의 전체 실행 시간을 비교",
       "입력 스키마 오류, API 할당량 초과, 응답 지연 상황에서 예외 처리와 재시도 동작 확인",
-      "체크포인트 저장 후 중단 지점부터 재실행되는 흐름 확인",
-      "기업 데이터 보안을 위해 실제 입력·출력과 소스 코드는 비공개"
+      "체크포인트 저장 후 중단 지점부터 재실행되는 흐름 확인"
     ],
     "retrospective": "당시에는 급하게 기능 구현에 집중하다 보니 API 호출 로직이 여러 모듈에 흩어졌습니다. 다시 설계한다면 외부 API 의존성을 캡슐화하는 계층을 분리해 테스트와 에러 처리를 더 일관성 있게 관리하고 싶습니다.",
     "interviewPoints": [
@@ -176,14 +216,6 @@ export const projects: Project[] = [
     "privateCode": true,
     "evidence": [
       {
-        "label": "정량 결과",
-        "description": "수작업으로 2~3일 걸리던 분석·보고 흐름을 자동화했습니다. 기록된 자동 실행은 보고서 생성까지 약 10초이며 사람의 검토·수정 시간은 제외합니다. 입력 규모·API 응답에 따라 실행시간은 달라집니다."
-      },
-      {
-        "label": "공개 제한",
-        "description": "회사 데이터와 소스 코드는 공개하지 않습니다. 포트폴리오에는 처리 흐름과 제가 맡은 범위만 담았습니다."
-      },
-      {
         "label": "실제로 겪은 운영 이슈",
         "description": "Gemini API 할당량 초과와 응답 지연 때문에 재시도, 체크포인트, 입력 스키마 검증을 추가했습니다."
       }
@@ -193,8 +225,8 @@ export const projects: Project[] = [
   {
     "slug": "warehouse-fire-anomaly-monitor",
     "title": "창고 화재·이상 징후 감지 시스템",
-    "type": "Capstone Project",
-    "period": "2026.03-2026.07",
+    "type": "캡스톤 프로젝트",
+    "period": "2026.03 - 2026.07",
     "theme": "라즈베리파이 센서 데이터와 IsolationForest를 활용한 이상 징후 감지",
     "role": "센서 수집, Flask API, 이상 탐지, AWS 배포와 모바일 모니터링 구현",
     "scope": "Raspberry Pi 센서 입력부터 EC2 서버 저장·판정과 모바일 화면까지 Edge-to-Cloud 흐름 구현",
@@ -246,11 +278,6 @@ export const projects: Project[] = [
         "label": "API 명세",
         "description": "센서 이벤트, 상태 조회, 경고 이력과 AI 관리 API를 문서화했습니다.",
         "href": "https://github.com/lukemin-dev/warehouse-fire-anomaly-monitor/blob/main/docs/api.md"
-      },
-      {
-        "label": "면접 대비 Q&A",
-        "description": "ADC와 IsolationForest를 선택한 이유, 막혔던 점과 한계를 질문별로 적었습니다.",
-        "href": "https://github.com/lukemin-dev/warehouse-fire-anomaly-monitor/blob/main/docs/interview-prep.md"
       }
     ],
     "featured": false
@@ -258,8 +285,8 @@ export const projects: Project[] = [
   {
     "slug": "backend-interview-tracker",
     "title": "Backend Interview Tracker",
-    "type": "Personal Project",
-    "period": "2024.03-2024.04",
+    "type": "개인 프로젝트",
+    "period": "2024.03 - 2024.04",
     "theme": "Spring Boot 기반 면접 질문 관리 API",
     "role": "Spring Boot REST API 설계·구현, 예외 처리, 테스트와 문서화",
     "scope": "질문 데이터 CRUD·검색·페이지네이션과 공통 응답·오류 규격 구현",
@@ -280,8 +307,7 @@ export const projects: Project[] = [
     "validation": [
       "정상 요청과 주요 예외 상황을 테스트 코드로 확인",
       "GitHub Actions에서 테스트가 반복 실행되도록 CI 구성",
-      "API 명세와 아키텍처 리뷰 문서를 공개해 구현 범위 확인 가능",
-      "학습 목적 프로젝트로서 운영 트래픽과 성능 검증은 범위에 포함하지 않음"
+      "API 명세와 아키텍처 리뷰 문서 공개"
     ],
     "retrospective": "다양한 에러 케이스에 대한 테스트 코드를 작성하면서 사전에 예외를 검증하는 구조의 중요성을 느꼈습니다.",
     "interviewPoints": [
@@ -310,11 +336,6 @@ export const projects: Project[] = [
         "label": "아키텍처 리뷰",
         "description": "계층과 DTO를 왜 분리했는지, 전역 예외 처리와 테스트 기준을 설명합니다.",
         "href": "https://github.com/lukemin-dev/backend-interview-tracker/blob/main/docs/03-analysis/architecture-review.md"
-      },
-      {
-        "label": "면접 대비 노트",
-        "description": "막혔던 점과 해결 방법, 30초 설명 예시가 들어 있습니다.",
-        "href": "https://github.com/lukemin-dev/backend-interview-tracker/blob/main/docs/interview-notes.md"
       }
     ],
     "featured": false
@@ -322,7 +343,7 @@ export const projects: Project[] = [
   {
     "slug": "file-organizer-agent",
     "title": "File Organizer Agent",
-    "type": "Personal Project",
+    "type": "개인 프로젝트",
     "period": "2026",
     "theme": "안전한 파일 이동을 우선한 Python CLI 자동 정리 도구",
     "details": [
@@ -359,11 +380,6 @@ export const projects: Project[] = [
         "href": "https://github.com/lukemin-dev/file-organizer-agent"
       },
       {
-        "label": "면접 대비 노트",
-        "description": "dry-run을 기본값으로 둔 이유와 파일 이동 안전장치를 설명합니다.",
-        "href": "https://github.com/lukemin-dev/file-organizer-agent/blob/main/docs/interview-notes.md"
-      },
-      {
         "label": "CI 실행 결과",
         "description": "main 브랜치와 Pull Request에서 pytest를 실행하도록 구성했습니다.",
         "href": "https://github.com/lukemin-dev/file-organizer-agent/actions/workflows/ci.yml"
@@ -374,7 +390,7 @@ export const projects: Project[] = [
   {
     "slug": "crypto-entry-guard",
     "title": "Crypto Entry Guard",
-    "type": "Personal Project",
+    "type": "개인 프로젝트",
     "period": "2026",
     "theme": "여러 시장 지표와 리스크 기준을 한 화면에 모은 Chrome 확장 프로그램",
     "details": [
@@ -421,8 +437,8 @@ export const projects: Project[] = [
   {
     "slug": "java-socket",
     "title": "Java Socket 기반 실시간 통신 시스템",
-    "type": "Academic Project",
-    "period": "2023.10-2023.12",
+    "type": "수업 프로젝트",
+    "period": "2023.10 - 2023.12",
     "theme": "로그 기준 정리와 메시지 처리 안정화",
     "details": [
       "메시지가 나뉘어 수신되며 데이터가 깨지는 문제를 로그로 확인",
@@ -437,7 +453,7 @@ export const projects: Project[] = [
     "bottleneck": "여러 클라이언트가 동시에 메시지를 보낼 때 어떤 스레드에서 문제가 생겼는지 파악하기 어려웠고, 긴 메시지는 수신 버퍼 처리 문제로 잘리거나 깨졌습니다.",
     "solution": "현재 공개 구현은 4바이트 길이 헤더를 읽고 지정된 바이트 수만큼 반복 수신합니다. cached thread pool로 클라이언트 세션을 처리하고 시간·스레드 이름·이벤트를 로그에 남깁니다.",
     "result": "멀티스레드 환경에서 메시지 경계를 안정적으로 처리했고, 팀원들이 동일한 로그 기준으로 문제를 추적할 수 있게 됐습니다.",
-    "retrospective": "현재 공개 코드는 스레드 풀을 사용합니다. cached thread pool의 자원 증가를 제한하는 설계와 연결 중단·연속 프레임·실제 동시 접속 검증이 후속 과제입니다. 현재 구현과 테스트를 과거 수업 당시 실적으로 소급하지 않습니다.",
+    "retrospective": "현재 공개 코드는 스레드 풀을 사용합니다. cached thread pool의 자원 증가를 제한하는 설계와 연결 중단·연속 프레임·실제 동시 접속 검증이 남은 과제입니다. 공개 저장소의 코드는 수업 이후 2026년에 다시 구현한 버전입니다.",
     "interviewPoints": [
       "TCP가 메시지 경계를 보장하지 않는 이유와 해결 과정",
       "수신 버퍼에 데이터를 누적하고 완전한 단위만 처리한 기준",
@@ -446,7 +462,7 @@ export const projects: Project[] = [
     "techContext": "Java Socket API와 Multi-threading을 활용하고 자체 패킷 규격을 정의해 메시지 경계를 처리했습니다.",
     "shortProblem": "메시지가 나뉘어 수신되면서 데이터가 깨졌습니다.",
     "shortAction": "송수신 로그 기준을 맞추고 수신 버퍼에 데이터를 누적한 뒤 완전한 단위만 처리했습니다.",
-    "shortResult": "길이 헤더 기반 수신 처리와 공개 코드의 단위 테스트 3개를 확인했습니다.",
+    "shortResult": "나뉘어 들어온 메시지를 길이 헤더 기준으로 합쳐 처리하고, 단위 테스트 3개로 확인했습니다.",
     "shortQuestion": "TCP 스트림에서 메시지 경계를 처리한 기준",
     "githubUrl": "https://github.com/lukemin-dev/multichat-java",
     "evidence": [
@@ -454,19 +470,13 @@ export const projects: Project[] = [
         "label": "GitHub 저장소",
         "description": "Java Socket 기반 실시간 통신 프로젝트 정리 저장소입니다.",
         "href": "https://github.com/lukemin-dev/multichat-java"
-      },
-      {
-        "label": "면접 대비 노트",
-        "description": "TCP 메시지 경계 처리와 수신 버퍼, 멀티스레드 로그 기준을 설명합니다.",
-        "href": "https://github.com/lukemin-dev/multichat-java/blob/main/docs/interview-notes.md"
       }
     ],
     "featured": true,
     "role": "Java Socket 통신·메시지 경계 처리",
-    "scope": "수업 경험과 현재 공개 구현을 구분해 기록",
+    "scope": "길이 헤더 기반 수신, 세션별 로그, 단위 테스트",
     "validation": [
-      "2026.10.07 현재 공개 코드의 메시지 왕복·최대 2바이트 분할 입력·초과 길이 거부 테스트 3개 통과",
-      "입력 스트림 단위 테스트이며 실제 네트워크 부하·지연 검증과 구분"
+      "메시지 왕복, 2바이트씩 나뉜 입력, 허용 길이 초과를 단위 테스트 3개로 확인"
     ]
   }
 ];

@@ -58,11 +58,8 @@ content/activities/  활동 Markdown
 
 ### docs
 
-공부와 면접 설명을 위한 문서 폴더입니다.
+코드 구조를 설명하는 문서 폴더입니다.
 
-- `interview-notes.md`: 작업 과정과 문제 해결 흐름
-- `interview-template.md`: 다른 프로젝트에서 복사해 쓸 수 있는 면접 정리 양식
-- `github-repo-interview-map.md`: GitHub 저장소를 면접 관점으로 분류한 문서
 - `code-walkthrough.md`: 지금 읽고 있는 코드 설명 문서
 
 ### public
@@ -409,4 +406,3 @@ npm run build
 - Markdown 이미지 표시 개선
 - 다크 모드
 - GitHub 저장소 카드 자동 표시
-- 각 프로젝트 상세 페이지에 "면접 답변 1분 요약" 섹션 추가
