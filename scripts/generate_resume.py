@@ -6,7 +6,7 @@ from pathlib import Path
 from typing import Iterable
 
 from reportlab.lib import colors
-from reportlab.lib.enums import TA_LEFT, TA_RIGHT
+from reportlab.lib.enums import TA_RIGHT
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.units import mm
@@ -48,6 +48,8 @@ MUTED = colors.HexColor("#6B7280")
 RULE = colors.HexColor("#D1D5DB")
 ACCENT = colors.HexColor("#17624F")
 
+UPDATED_AT = "2026.12.22"
+
 
 def first_existing(paths: Iterable[str]) -> str:
     for path in paths:
@@ -75,106 +77,88 @@ def build_styles() -> dict[str, ParagraphStyle]:
         "name": ParagraphStyle(
             "name",
             fontName="Nanum-Bold",
-            fontSize=21.5,
-            leading=23.5,
+            fontSize=22,
+            leading=27,
             textColor=INK,
-            alignment=TA_LEFT,
-            spaceAfter=0.7 * mm,
-        ),
-        "headline": ParagraphStyle(
-            "headline",
-            fontName="Nanum-Bold",
-            fontSize=9.2,
-            leading=10.6,
-            textColor=ACCENT,
-            alignment=TA_LEFT,
             spaceAfter=1.0 * mm,
         ),
         "contact": ParagraphStyle(
             "contact",
             fontName="Nanum",
-            fontSize=8.0,
-            leading=9.4,
+            fontSize=9.5,
+            leading=13,
             textColor=TEXT,
-            alignment=TA_LEFT,
-            spaceAfter=2.5 * mm,
+            spaceAfter=3.0 * mm,
         ),
         "summary": ParagraphStyle(
             "summary",
             fontName="Nanum",
-            fontSize=10,
-            leading=14,
+            fontSize=10.5,
+            leading=16,
             textColor=TEXT,
-            alignment=TA_LEFT,
-            wordWrap="CJK",
-            spaceAfter=2.0 * mm,
+            spaceAfter=3.0 * mm,
         ),
         "section": ParagraphStyle(
             "section",
             fontName="Nanum-Bold",
-            fontSize=11,
-            leading=15,
+            fontSize=12,
+            leading=16,
             textColor=ACCENT,
-            spaceBefore=0.8 * mm,
-            spaceAfter=0,
+            spaceBefore=1.5 * mm,
         ),
         "entry_left": ParagraphStyle(
             "entry_left",
             fontName="Nanum-Bold",
-            fontSize=10,
-            leading=13,
+            fontSize=10.5,
+            leading=15,
             textColor=INK,
-            wordWrap="CJK",
         ),
         "entry_right": ParagraphStyle(
             "entry_right",
             fontName="Nanum",
-            fontSize=7.75,
-            leading=9.0,
+            fontSize=9.5,
+            leading=15,
             textColor=MUTED,
             alignment=TA_RIGHT,
-        ),
-        "org": ParagraphStyle(
-            "org",
-            fontName="Nanum",
-            fontSize=7.95,
-            leading=9.25,
-            textColor=MUTED,
-            spaceAfter=0.45 * mm,
         ),
         "bullet": ParagraphStyle(
             "bullet",
             fontName="Nanum",
-            fontSize=9.5,
-            leading=13,
+            fontSize=10,
+            leading=15,
             textColor=TEXT,
-            leftIndent=4.0 * mm,
-            firstLineIndent=-2.8 * mm,
-            bulletIndent=0,
-            wordWrap="CJK",
-            spaceAfter=0.25 * mm,
+            leftIndent=3.6 * mm,
+            bulletFontName="Helvetica",
+            bulletFontSize=9,
+            bulletIndent=0.4 * mm,
+            spaceAfter=0.3 * mm,
         ),
-        "skills": ParagraphStyle(
-            "skills",
+        "line": ParagraphStyle(
+            "line",
             fontName="Nanum",
-            fontSize=9.5,
-            leading=13,
+            fontSize=10,
+            leading=15.5,
             textColor=TEXT,
-            wordWrap="CJK",
-            spaceAfter=0,
+        ),
+        "updated": ParagraphStyle(
+            "updated",
+            fontName="Nanum",
+            fontSize=8.5,
+            leading=12,
+            textColor=MUTED,
         ),
     }
 
 
 def section(title: str, styles: dict[str, ParagraphStyle]):
     return [
-        Paragraph(title.upper(), styles["section"]),
+        Paragraph(title, styles["section"]),
         HRFlowable(
             width="100%",
             thickness=0.55,
             color=RULE,
-            spaceBefore=0.35 * mm,
-            spaceAfter=1.45 * mm,
+            spaceBefore=0.6 * mm,
+            spaceAfter=2.0 * mm,
         ),
     ]
 
@@ -182,24 +166,17 @@ def section(title: str, styles: dict[str, ParagraphStyle]):
 def entry_header(
     title: str,
     role: str,
-    date: str,
-    org: str,
+    period: str,
     styles: dict[str, ParagraphStyle],
     url: str | None = None,
 ):
+    left = f'{title} <font name="Nanum" color="#4B5563">{role}</font>'
     if url:
-        title_markup = f'<link href="{url}" color="#111827">{title}</link>'
-        link_markup = f' <link href="{url}" color="#17624F">GitHub</link>'
-    else:
-        title_markup = title
-        link_markup = ""
-
-    left = title_markup if not role else f"{title_markup} | {role}"
-    left += link_markup
+        left += f'  <link href="{url}" color="#17624F"><font name="Nanum">GitHub</font></link>'
 
     table = Table(
-        [[Paragraph(left, styles["entry_left"]), Paragraph(date, styles["entry_right"])]],
-        colWidths=[142 * mm, 37 * mm],
+        [[Paragraph(left, styles["entry_left"]), Paragraph(period, styles["entry_right"])]],
+        colWidths=[142 * mm, 38 * mm],
         hAlign="LEFT",
     )
     table.setStyle(
@@ -213,33 +190,53 @@ def entry_header(
             ]
         )
     )
-    flows = [table]
-    if org:
-        flows.append(Paragraph(org, styles["org"]))
-    else:
-        flows.append(Spacer(1, 0.4 * mm))
-    return flows
+    return [table, Spacer(1, 0.6 * mm)]
 
 
 def bullet(text: str, styles: dict[str, ParagraphStyle]):
-    return Paragraph(f"• {text}", styles["bullet"])
+    # 나눔스퀘어에는 글머리표 글자가 없어 Helvetica로 찍습니다.
+    return Paragraph(text, styles["bullet"], bulletText="\u2022")
 
 
-def footer(canvas, doc):
-    canvas.saveState()
-    canvas.setFont("Nanum", 7.0)
-    canvas.setFillColor(MUTED)
-    text = "프로젝트 상세 및 증명 자료: gyumin-archive.vercel.app"
-    right = A4[0] - 15 * mm
-    y = 8.0 * mm
-    canvas.drawRightString(right, y, text)
-    width = pdfmetrics.stringWidth(text, "Nanum", 7.0)
-    canvas.linkURL(
-        "https://gyumin-archive.vercel.app",
-        (right - width, y - 1, right, y + 8),
-        relative=0,
-    )
-    canvas.restoreState()
+CAREER = [
+    ("금호타이어", "생산·연구IT팀 인턴", "2026.09 - 2026.12", [
+        "품질문서관리시스템 DB를 MSSQL에서 PostgreSQL로 전환. 메뉴 11개 중 6개의 SQL 전환과 검증을 맡았고 2026년 11월 운영에 반영",
+        "두 DB의 조회 건수가 다르면 문서별로 비교해 쿼리 문제인지 데이터 차이인지 구분",
+        "퇴직자 PLM 계정의 권한 회수, 비활성화, 결과 메일 발송을 Python으로 자동화",
+        "KCEM의 SQL 일부를 PostgreSQL로 전환하고 조회 결과와 화면 확인",
+        "MES·POP 담당자와 생산 공정 7개를 돌며 작업지시와 검사 데이터가 오가는 방식 파악",
+    ]),
+    ("한국생산기술연구원", "현장실습 인턴", "2026.07 - 2026.08", [
+        "농산물 자동선별 라인에서 촬영이 빠지는 원인을 센서, PLC, 카메라 순서로 점검",
+        "센서 응답시간을 50ms에서 10ms로 줄이고 PLC 출력 조건 조정. 이후 운전에서 양파 8,092개 모두 촬영과 기록 확인",
+    ]),
+    ("Crosslink", "소프트웨어 자동화 인턴, 일본 요코하마", "2026.01 - 2026.02", [
+        "검색 데이터를 모아 개선안 초안과 보고서를 만드는 Python 프로그램 개발(Search Console, Google Sheets, Gemini API)",
+        "2~3일 걸리던 작업을 자동 실행 약 10초로 단축(사람이 검토하는 시간은 별도). 중간에 멈춰도 저장된 단계부터 다시 실행",
+    ]),
+]
+
+PROJECTS = [
+    ("창고 화재·이상 징후 감지 시스템", "캡스톤 프로젝트, 팀장", "2026.03 - 2026.07", "https://github.com/lukemin-dev/warehouse-fire-anomaly-monitor", [
+        "라즈베리파이로 가스·불꽃 센서 값을 2초마다 읽어 AWS EC2의 Flask 서버에 저장하고 앱에 그래프와 경고로 표시",
+        "정상일 때의 값으로 학습한 IsolationForest로 이상 판정. 라이터 가스를 가까이 댄 시험 100번 중 90번 넘게 감지",
+    ]),
+    ("Java Socket 채팅 서버", "수업 프로젝트", "2023.10 - 2023.12", "https://github.com/lukemin-dev/multichat-java", [
+        "메시지 앞에 4바이트로 길이를 붙여 긴 메시지가 잘리는 문제 해결",
+        "단위 테스트 3개 작성. 공개한 코드는 2026년에 다시 만든 버전",
+    ]),
+]
+
+EDUCATION = [
+    "전남대학교 컴퓨터공학과, 2023.03 - 2027.02 졸업예정, 학점 4.23/4.5 (학과 수석)",
+    "성적우수상 7학기 연속(2023년 1학기 - 2026년 1학기), 수원시장학재단 제20기 장학생(2025년)",
+    "교육: AWS 마스터 클래스 160시간, 생성형 AI 고급과정 160시간, H-Mobility Class 자율주행 인지 과정",
+]
+
+SKILLS = [
+    "개발: Python, Java, SQL, Spring MVC/Boot, MyBatis, Flask, PostgreSQL, MSSQL, SQLite, AWS EC2, Linux, Git",
+    "외국어: 일본어(일상 대화와 업무 소통), 영어(개발 문서 독해, OPIc IM1)",
+]
 
 
 def build_resume(output_path: Path) -> None:
@@ -252,66 +249,59 @@ def build_resume(output_path: Path) -> None:
         pagesize=A4,
         leftMargin=15 * mm,
         rightMargin=15 * mm,
-        topMargin=11.5 * mm,
-        bottomMargin=15 * mm,
+        topMargin=14 * mm,
+        bottomMargin=12 * mm,
         title="이규민 이력서",
-        author="Lee Gyumin",
-        subject="Backend Cloud Automation Engineer Resume",
-        keywords="Backend, Cloud, Automation, Python, Java, PostgreSQL, AWS",
+        author="이규민",
         pageCompression=1,
     )
-    frame = Frame(doc.leftMargin, doc.bottomMargin, doc.width, doc.height, id="resume", showBoundary=0)
-    doc.addPageTemplates(PageTemplate(id="one-page", frames=[frame], onPage=footer))
+    frame = Frame(
+        doc.leftMargin, doc.bottomMargin, doc.width, doc.height,
+        leftPadding=0, rightPadding=0, topPadding=0, bottomPadding=0, id="resume",
+    )
+    doc.addPageTemplates(PageTemplate(id="one-page", frames=[frame]))
 
+    contact = " | ".join([
+        '<link href="mailto:lgmlgm227@naver.com">lgmlgm227@naver.com</link>',
+        '<link href="https://github.com/lukemin-dev">github.com/lukemin-dev</link>',
+        '<link href="https://gyumin-archive.vercel.app">gyumin-archive.vercel.app</link>',
+    ])
     story = [
         Paragraph("이규민", styles["name"]),
-        Paragraph("BACKEND · SYSTEM INTEGRATION · AUTOMATION", styles["headline"]),
-        Paragraph('<link href="mailto:lgmlgm227@naver.com">lgmlgm227@naver.com</link> | <link href="https://github.com/lukemin-dev">github.com/lukemin-dev</link> | <link href="https://gyumin-archive.vercel.app">gyumin-archive.vercel.app</link>', styles["contact"]),
-        Paragraph("금호타이어 생산연구IT 인턴으로 사내 시스템의 DB 전환과 업무 자동화를 맡았습니다. 한국생산기술연구원에서는 촬영 누락을 점검했고, 일본 Crosslink에서는 데이터 처리와 보고서를 자동화했습니다.", styles["summary"]),
+        Paragraph(contact, styles["contact"]),
+        Paragraph(
+            "2026년에 금호타이어, 한국생산기술연구원, 일본 Crosslink에서 인턴으로 일했습니다. "
+            "사내 시스템의 DB를 옮기거나 손으로 하던 일을 프로그램으로 바꾸는 일을 주로 했습니다.",
+            styles["summary"],
+        ),
     ]
-    story.extend(section("Experience", styles))
-    entries = [
-        ("금호타이어", "생산·연구IT 인턴", "2026.09 - 2026.12", [
-            "품질문서관리시스템 DB를 MSSQL에서 PostgreSQL로 전환. 11개 메뉴 중 6개의 SQL 전환·검증 담당, 2026.11 운영 반영",
-            "인사 DB·그룹웨어·PLM 사용자를 대조하고 License·Role 회수, 계정 비활성화와 결과 이메일 통보를 구현",
-            "KCEM의 담당 범위 MSSQL 쿼리를 PostgreSQL로 전환하며 조회 결과·화면 연계 항목 점검",
-            "담당자와 MES·POP 현장에 동행해 생산 7개 공정의 작업지시·LOT·검사정보 흐름 확인"]),
-        ("한국생산기술연구원", "현장실습 인턴", "2026.07 - 2026.08", [
-            "농산물 자동선별 시스템 촬영 누락을 센서 감지 → PLC 입출력 → 카메라 트리거 순으로 점검",
-            "LR-Z 응답시간 50ms → 10ms 및 PLC 출력 조건 조정 후 양파 8,092개 플래시 작동·데이터 기록 확인"]),
-        ("Crosslink", "소프트웨어 자동화 인턴 · 일본", "2026.01 - 2026.02", [
-            "Python으로 GSC·Google Sheets·Gemini API를 연결해 수집·정제·우선순위 산정·리포트 생성 자동화",
-            "입력 검증·재시도·체크포인트 구현. 보고서 생성까지 자동 실행 약 10초(사람 검토 시간 별도)"]),
-    ]
-    for company, role, period, items in entries:
-        block=entry_header(company,role,period,"",styles)
-        block.extend(bullet(item,styles) for item in items)
-        story.append(KeepTogether(block));story.append(Spacer(1,2*mm))
-    story.extend(section("Selected Projects",styles))
-    for title,role,period,url,items in [
-        ("Java Socket 실시간 통신", "수업 프로젝트 · 2026년 재구현", "2023.10 - 2023.12", "https://github.com/lukemin-dev/multichat-java", [
-            "4바이트 길이 헤더·반복 수신·스레드 풀 기반 세션 처리와 이벤트 로그",
-            "단위 테스트 3개로 메시지 왕복, 분할 입력, 초과 길이 거부 확인"]),
-        ("센서 데이터 기반 이상 징후 모니터링", "센서·서버·모바일 연동", "2026.03 - 2026.07", "https://github.com/lukemin-dev/warehouse-fire-anomaly-monitor", [
-            "Raspberry Pi에서 2초 주기 수집, Flask·SQLite·Isolation Forest·모바일 앱 연동 및 AWS EC2 배포",
-            "센서값 변경 후 저장·판정·그래프·경고 이력까지 반영되는 것을 확인한 시제품"]),
-    ]:
-        block=entry_header(title,role,period,"",styles,url=url)
-        block.extend(bullet(item,styles) for item in items)
-        story.append(KeepTogether(block));story.append(Spacer(1,2*mm))
-    story.extend(section("Skills & Education",styles))
-    for text in [
-        "<b>개발:</b> Python, Java, SQL, Spring MVC/Boot, MyBatis, Flask, PostgreSQL, SQLite",
-        "<b>배포·도구:</b> AWS EC2, Linux, systemd, Git | <b>언어:</b> 영어 기술 문서 독해, 일본어 현지 교류·인턴 경험",
-        "<b>전남대학교 컴퓨터공학과</b> · 2027.02 졸업예정 · GPA 4.23/4.5",
-        "2023-1학기부터 2026-1학기까지 7학기 연속 성적우수상 · 2025년 수원시장학재단 제20기 장학생",
-        "AWS Master Class · 자율주행 인지 Track 이수",
-    ]: story.append(Paragraph(text,styles["skills"]));story.append(Spacer(1,1*mm))
-    story.extend(section("Community",styles))
-    story.extend(entry_header("대학생 청소년교육지원사업","학습 멘토","총 294.5시간","",styles))
-    story.append(bullet("294.5시간 영어 학습지도·멘토링. 학생의 이해 수준에 맞춰 설명하고, 체험활동과 꾸준한 지도로 질문할 수 있는 관계 형성",styles))
-    story.append(Spacer(1,2*mm))
-    story.append(Paragraph("2026.12.22 업데이트",styles["org"]))
+
+    def add_entry(header, items):
+        story.append(KeepTogether(header + [bullet(item, styles) for item in items]))
+        story.append(Spacer(1, 2.4 * mm))
+
+    story.extend(section("경력", styles))
+    for company, role, period, items in CAREER:
+        add_entry(entry_header(company, role, period, styles), items)
+
+    story.extend(section("프로젝트", styles))
+    for title, role, period, url, items in PROJECTS:
+        add_entry(entry_header(title, role, period, styles, url=url), items)
+
+    story.extend(section("학력", styles))
+    story.extend(Paragraph(text, styles["line"]) for text in EDUCATION)
+    story.append(Spacer(1, 2.4 * mm))
+
+    story.extend(section("기술과 외국어", styles))
+    story.extend(Paragraph(text, styles["line"]) for text in SKILLS)
+    story.append(Spacer(1, 2.4 * mm))
+
+    story.extend(section("대외활동", styles))
+    add_entry(
+        entry_header("대학생 청소년교육지원사업", "영어 학습 멘토", "2025.05 - 2026.01", styles),
+        ["지역아동센터에서 초등학생에게 영어를 294.5시간 지도"],
+    )
+    story.append(Paragraph(f"{UPDATED_AT} 수정", styles["updated"]))
 
     doc.build(story)
 

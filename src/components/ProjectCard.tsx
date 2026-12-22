@@ -14,15 +14,10 @@ export default function ProjectCard({ project, wide = false }: { project: Projec
           <Image src={cover} alt="" width={800} height={440} sizes="(min-width: 768px) 480px, 100vw" className="aspect-[20/11] h-auto w-full object-cover" />
         </Link>
       )}
-      <div className="flex flex-1 flex-col">
-        <p className="text-xs text-stone-600"><span className="font-semibold text-emerald-800">{project.type}</span> · {project.period}</p>
-        <h3 className="mt-3 text-xl font-bold leading-snug"><Link href={href} className="hover:text-emerald-800">{project.title}</Link></h3>
-        <p className="mt-3 text-sm leading-7 text-stone-600">{project.role || project.theme}</p>
-        <p className="mt-3 text-base leading-7">{project.shortResult || project.result}</p>
-        <div className="mt-auto flex gap-5 pt-5 text-sm font-semibold text-emerald-800">
-          <Link href={href} className="hover:underline">작업 내용 →</Link>
-          {project.githubUrl && <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" className="hover:underline">GitHub ↗</a>}
-        </div>
+      <div>
+        <p className="text-sm text-stone-600">{project.org}, {project.period}</p>
+        <h3 className="mt-2 text-xl font-bold leading-snug"><Link href={href} className="hover:text-emerald-800 hover:underline">{project.title}</Link></h3>
+        <p className="mt-3 text-base leading-7 text-stone-700">{project.summary}</p>
       </div>
     </article>
   );

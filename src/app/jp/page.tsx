@@ -1,3 +1,16 @@
 import InternationalSummary from "@/components/InternationalSummary";
-export const metadata = { title: "イ・ギュミン | 日本語ポートフォリオ", description: "製造IT、システム連携、AI業務自動化のインターン経験。", alternates: { canonical: "/jp" } };
-export default function Page() { return <InternationalSummary locale="jp" />; }
+
+const title = "イ・ギュミン";
+const description = "全南大学コンピュータ工学科の学生です。クムホタイヤ、韓国生産技術研究院、Crosslinkでのインターンについてまとめました。";
+
+export const metadata = {
+  title,
+  description,
+  alternates: { canonical: "/jp" },
+  openGraph: { title, description, url: "/jp", images: ["/opengraph-image.png"] },
+  twitter: { card: "summary_large_image", title, description },
+};
+
+export default function Page() {
+  return <InternationalSummary locale="jp" />;
+}

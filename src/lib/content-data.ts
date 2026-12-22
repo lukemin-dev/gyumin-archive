@@ -149,6 +149,10 @@ function markdownNotes(): Note[] {
   });
 }
 
+function paragraphs(content: string) {
+  return content.split(/\r?\n\s*\r?\n/).map((text) => text.trim()).filter(Boolean);
+}
+
 function markdownActivities(): Activity[] {
   return markdownFiles("activities").map((filePath) => {
     const { frontmatter, content } = parseMarkdown(
@@ -157,12 +161,8 @@ function markdownActivities(): Activity[] {
 
     return {
       title: stringValue(frontmatter, "title", slugFromFile(filePath)),
-      type: stringValue(frontmatter, "type", "Activity"),
       period: stringValue(frontmatter, "period"),
-      theme: stringValue(frontmatter, "theme"),
-      details: arrayValue(frontmatter, "details", content ? [content] : []),
-      evidence: stringValue(frontmatter, "evidence") || undefined,
-      category: stringValue(frontmatter, "category", "기타"),
+      description: stringValue(frontmatter, "description", content),
     };
   });
 }
@@ -173,49 +173,22 @@ function markdownProjects(): Project[] {
       fs.readFileSync(filePath, "utf8"),
     );
     const slug = stringValue(frontmatter, "slug", slugFromFile(filePath));
-    const title = stringValue(frontmatter, "title", slug);
-    const problem = stringValue(frontmatter, "problem", content);
-    const myContribution = arrayValue(
-      frontmatter,
-      "myContribution",
-      arrayValue(frontmatter, "contributions", ["추가 예정"]),
-    );
-    const result = stringValue(frontmatter, "result");
-    const interviewPoints = arrayValue(frontmatter, "interviewPoints");
-    const evidence = arrayValue(frontmatter, "evidence").map((item) => ({
-      label: "Evidence",
-      description: item,
-    }));
 
     return {
       slug,
-      title,
-      type: stringValue(frontmatter, "type", "Project"),
+      title: stringValue(frontmatter, "title", slug),
+      org: stringValue(frontmatter, "org", "개인 프로젝트"),
       period: stringValue(frontmatter, "period"),
-      theme: stringValue(frontmatter, "theme", title),
-      details: arrayValue(frontmatter, "details"),
-      problem,
-      myContribution,
-      bottleneck: stringValue(frontmatter, "bottleneck"),
-      solution: stringValue(frontmatter, "solution"),
-      result,
-      retrospective: stringValue(frontmatter, "retrospective"),
-      interviewPoints,
-      techContext: stringValue(frontmatter, "techContext"),
-      shortProblem: stringValue(frontmatter, "shortProblem", problem),
-      shortAction: stringValue(frontmatter, "shortAction", myContribution[0]),
-      shortResult: stringValue(frontmatter, "shortResult", result),
-      shortQuestion: stringValue(
-        frontmatter,
-        "shortQuestion",
-        interviewPoints[0] ?? "",
-      ),
+      summary: stringValue(frontmatter, "summary"),
+      role: stringValue(frontmatter, "role") || undefined,
+      tech: arrayValue(frontmatter, "tech"),
+      background: stringValue(frontmatter, "background"),
+      work: arrayValue(frontmatter, "work"),
+      process: paragraphs(content),
+      result: stringValue(frontmatter, "result"),
+      regret: stringValue(frontmatter, "regret") || undefined,
       privateCode: booleanValue(frontmatter, "privateCode"),
       githubUrl: stringValue(frontmatter, "githubUrl") || undefined,
-      demoUrl: stringValue(frontmatter, "demoUrl") || undefined,
-      screenshots: arrayValue(frontmatter, "screenshots"),
-      evidence: evidence.length > 0 ? evidence : undefined,
-      featured: booleanValue(frontmatter, "featured"),
     };
   });
 }

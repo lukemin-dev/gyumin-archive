@@ -1,20 +1,20 @@
 import type { Metadata } from "next";
-import ContactCTA from "@/components/ContactCTA";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import "./globals.css";
 
 const siteUrl = "https://gyumin-archive.vercel.app";
+const siteTitle = "이규민 포트폴리오";
 const siteDescription =
-  "이규민의 개발 포트폴리오. DB 전환, 시스템 연동, 제조 현장 검증, AI 업무 자동화 경험을 소개합니다.";
+  "금호타이어, 한국생산기술연구원, 일본 Crosslink에서 인턴으로 한 일과 수업·개인 프로젝트를 정리했습니다.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "이규민 | Backend · Cloud · Automation",
+  title: siteTitle,
   description: siteDescription,
-  applicationName: "이규민 포트폴리오",
-  authors: [{ name: "Gyumin Lee", url: siteUrl }],
-  creator: "Gyumin Lee",
+  applicationName: siteTitle,
+  authors: [{ name: "이규민", url: siteUrl }],
+  creator: "이규민",
   alternates: {
     canonical: "/",
     languages: {
@@ -26,39 +26,19 @@ export const metadata: Metadata = {
       "application/rss+xml": "/feed.xml",
     },
   },
-  keywords: [
-    "이규민",
-    "Gyumin Lee",
-    "Backend",
-    "Cloud",
-    "Automation",
-    "Python",
-    "Spring Boot",
-    "ROS2",
-    "LiDAR",
-    "AI Automation",
-  ],
+  keywords: ["이규민", "Gyumin Lee", "전남대학교", "컴퓨터공학", "백엔드", "PostgreSQL", "Java", "Python"],
   openGraph: {
-    title: "이규민 | Backend · Cloud · Automation",
+    title: siteTitle,
     description: siteDescription,
     url: "/",
-    siteName: "이규민 포트폴리오",
+    siteName: siteTitle,
     locale: "ko_KR",
     type: "website",
-    images: [
-      {
-        url: "/opengraph-image",
-        width: 1200,
-        height: 630,
-        alt: "이규민 Backend Cloud Automation 포트폴리오",
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "이규민 | Backend · Cloud · Automation",
+    title: siteTitle,
     description: siteDescription,
-    images: ["/opengraph-image"],
   },
   robots: {
     index: true,
@@ -79,24 +59,15 @@ const structuredData = {
       url: siteUrl,
       email: "mailto:lgmlgm227@naver.com",
       sameAs: ["https://github.com/lukemin-dev"],
-      jobTitle: "Backend · Cloud · Automation Engineer",
       alumniOf: {
         "@type": "CollegeOrUniversity",
         name: "전남대학교",
       },
-      knowsAbout: [
-        "Backend Development",
-        "Cloud Infrastructure",
-        "Workflow Automation",
-        "ROS2",
-        "LiDAR Data Processing",
-        "AI Automation",
-      ],
-      knowsLanguage: ["Korean", "English", "Japanese"],
+      knowsLanguage: ["Korean", "Japanese", "English"],
     },
     {
       "@type": "WebSite",
-      name: "이규민 포트폴리오",
+      name: siteTitle,
       url: siteUrl,
       description: siteDescription,
       inLanguage: ["ko-KR", "en-US", "ja-JP"],
@@ -126,7 +97,6 @@ export default function RootLayout({
         >
           {children}
         </main>
-        <ContactCTA />
         <Footer />
       </body>
     </html>

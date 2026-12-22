@@ -10,7 +10,7 @@ export interface ProjectVisual {
 const warehouseVisualRoot =
   "https://raw.githubusercontent.com/lukemin-dev/warehouse-fire-anomaly-monitor/main/assets/screenshots";
 
-// 프로젝트 카드에 쓰는 대표 이미지입니다. 파일 이름은 프로젝트 slug와 같습니다.
+// 프로젝트 카드에 쓰는 이미지. 파일 이름은 프로젝트 slug와 같습니다.
 const projectCovers: Record<string, string> = {
   "edms-postgresql-migration": "/projects/covers/edms-postgresql-migration.svg",
   "plm-account-recovery": "/projects/covers/plm-account-recovery.svg",
@@ -26,76 +26,32 @@ const projectCovers: Record<string, string> = {
 
 export const projectVisuals: Record<string, ProjectVisual[]> = {
   "edms-postgresql-migration": [
-    { src: "/projects/edms-result-check.svg", alt: "두 DB의 건수가 다를 때 SQL 오류와 데이터 차이를 나눈 순서", caption: "건수가 다를 때 고칠 SQL과 데이터 차이를 나눈 순서", width: 800, height: 440, kind: "diagram" },
-    { src: "/projects/covers/edms-postgresql-migration.svg", alt: "MSSQL 문법을 PostgreSQL 문법으로 바꾼 예", caption: "전환하면서 자주 바꾼 문법 (공개용으로 단순하게 정리한 예)", width: 800, height: 440, kind: "diagram" },
+    { src: "/projects/edms-result-check.svg", alt: "두 DB의 건수가 다를 때 쿼리 문제인지 데이터 차이인지 가려낸 순서", caption: "건수가 다르게 나왔을 때 원인을 가려낸 순서", width: 800, height: 440, kind: "diagram" },
+    { src: "/projects/covers/edms-postgresql-migration.svg", alt: "MSSQL 문법을 PostgreSQL 문법으로 바꾼 예", caption: "자주 바꾼 문법. 실제 코드가 아니라 단순하게 다시 쓴 예입니다.", width: 800, height: 440, kind: "diagram" },
   ],
-  "plm-account-recovery": [{ src: "/projects/plm-account-recovery.svg", alt: "사용자 식별부터 권한 회수·결과 통보까지의 개념도", caption: "사용자 식별부터 권한 회수·결과 통보까지의 개념도 (공개 설명을 바탕으로 재구성)", width: 800, height: 440, kind: "diagram" }],
-  "kitech-vision-plc-validation": [{ src: "/projects/kitech-vision-plc-validation.svg", alt: "센서·PLC·카메라 순서로 촬영 누락을 점검한 흐름", caption: "센서·PLC·카메라 순서로 촬영 누락을 점검한 흐름 (공개 설명을 바탕으로 재구성)", width: 800, height: 440, kind: "diagram" }],
-  "java-socket": [{ src: "/projects/java-socket.svg", alt: "길이 헤더를 사용한 TCP 메시지 경계 처리 개념도", caption: "설명용 예시: HELLO가 HE와 LLO로 나뉘어 도착해도 수신 버퍼에서 합친 뒤 처리합니다.", width: 900, height: 510, kind: "diagram" }],
-
+  "plm-account-recovery": [
+    { src: "/projects/covers/plm-account-recovery.svg", alt: "인사 DB, 그룹웨어, PLM 정보가 같은 사람인지 확인한 뒤 권한을 회수하는 순서", caption: "세 곳의 정보가 같은 사람인지 확인한 뒤 처리합니다.", width: 800, height: 440, kind: "diagram" },
+  ],
+  "kitech-vision-plc-validation": [
+    { src: "/projects/covers/kitech-vision-plc-validation.svg", alt: "컨베이어 위에서 센서, PLC, 카메라 순서로 신호를 확인한 그림", caption: "센서, PLC, 카메라 순서로 신호를 확인했습니다.", width: 800, height: 440, kind: "diagram" },
+  ],
+  "java-socket": [
+    { src: "/projects/covers/java-socket.svg", alt: "두 번에 나뉘어 도착한 HELLO를 합쳐서 처리하는 과정", caption: "HELLO가 HE와 LLO로 나뉘어 도착해도 다섯 글자가 모일 때까지 기다립니다.", width: 800, height: 440, kind: "diagram" },
+  ],
   "seo-automation": [
-    {
-      src: "/projects/seo-automation-pipeline.svg",
-      alt: "AI 기반 SEO 자동화 파이프라인 구조도",
-      caption: "수집·검증·우선순위 계산·AI 초안·보고서 생성과 장애 대응 흐름",
-      width: 1600,
-      height: 900,
-      kind: "diagram",
-    },
+    { src: "/projects/seo-automation-pipeline.svg", alt: "데이터 수집부터 보고서까지 다섯 단계와 단계별 저장", caption: "단계가 끝날 때마다 결과를 저장합니다.", width: 800, height: 440, kind: "diagram" },
   ],
   "warehouse-fire-anomaly-monitor": [
-    {
-      src: "/projects/warehouse-monitor-architecture.svg",
-      alt: "창고 화재 이상 징후 감지 시스템 전체 구조도",
-      caption: "센서와 Raspberry Pi부터 AWS EC2, AI 판정, 모바일 앱까지 이어지는 데이터 흐름",
-      width: 1600,
-      height: 900,
-      kind: "diagram",
-    },
-    {
-      src: `${warehouseVisualRoot}/mobile-graph.jpg`,
-      alt: "창고 화재 이상 징후 감지 시스템 모바일 대시보드",
-      caption: "센서 상태와 AI 판정 결과를 확인하는 모바일 대시보드",
-      width: 1080,
-      height: 2340,
-      kind: "screen",
-    },
-    {
-      src: `${warehouseVisualRoot}/mobile-dashboard.jpg`,
-      alt: "창고 화재 이상 징후 감지 시스템 실시간 센서 그래프",
-      caption: "MQ-2와 불꽃 센서의 변화를 확인하는 실시간 그래프",
-      width: 1080,
-      height: 2340,
-      kind: "screen",
-    },
-    {
-      src: `${warehouseVisualRoot}/mobile-alerts.jpg`,
-      alt: "창고 화재 이상 징후 감지 시스템 경고 이력 화면",
-      caption: "규칙 기반 경고와 AI 이상 판정이 저장된 경고 이력",
-      width: 1080,
-      height: 2340,
-      kind: "screen",
-    },
+    { src: "/projects/warehouse-monitor-architecture.svg", alt: "센서 값이 라즈베리파이와 서버를 거쳐 앱에 표시되는 순서", caption: "센서 값이 앱에 보이기까지의 순서", width: 800, height: 440, kind: "diagram" },
+    { src: `${warehouseVisualRoot}/mobile-graph.jpg`, alt: "센서 상태를 보여 주는 앱 첫 화면", caption: "앱 첫 화면", width: 1080, height: 2340, kind: "screen" },
+    { src: `${warehouseVisualRoot}/mobile-dashboard.jpg`, alt: "가스와 불꽃 센서 값을 그린 실시간 그래프", caption: "실시간 그래프", width: 1080, height: 2340, kind: "screen" },
+    { src: `${warehouseVisualRoot}/mobile-alerts.jpg`, alt: "화재와 가스 경고가 쌓인 경고 이력 화면", caption: "경고 이력", width: 1080, height: 2340, kind: "screen" },
   ],
   "backend-interview-tracker": [
-    {
-      src: "/projects/backend-tracker-architecture.svg",
-      alt: "Backend Interview Tracker Spring Boot 계층 구조도",
-      caption: "Controller·Service·Repository 계층과 전역 예외 처리, 테스트, CI 구조",
-      width: 1600,
-      height: 900,
-      kind: "diagram",
-    },
+    { src: "/projects/backend-tracker-architecture.svg", alt: "Controller, Service, Repository를 거쳐 질문을 조회하는 구조", caption: "요청이 처리되는 순서", width: 800, height: 440, kind: "diagram" },
   ],
   "file-organizer-agent": [
-    {
-      src: "/projects/file-organizer-flow.svg",
-      alt: "File Organizer Agent 안전한 파일 정리 실행 흐름",
-      caption: "폴더 스캔부터 dry-run, 충돌 처리, 이동, 로그와 CI까지의 실행 흐름",
-      width: 1600,
-      height: 900,
-      kind: "diagram",
-    },
+    { src: "/projects/file-organizer-flow.svg", alt: "계획을 먼저 보여 주고 --apply가 있을 때만 파일을 옮기는 순서", caption: "--apply를 붙이기 전에는 파일을 옮기지 않습니다.", width: 800, height: 440, kind: "diagram" },
   ],
 };
 

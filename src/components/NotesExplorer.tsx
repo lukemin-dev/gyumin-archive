@@ -25,8 +25,8 @@ export default function NotesExplorer({ notes }: { notes: Note[] }) {
       {showFilters && (
         <>
           <label className="mb-6 block">
-            <span className="mb-2 block text-sm font-semibold text-stone-800">기술 노트 검색</span>
-            <input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="제목, 기술 이름, 궁금한 주제로 검색" className="w-full rounded-xl border border-stone-300 bg-[#fbfaf7] px-4 py-3 text-base text-stone-900" />
+            <span className="mb-2 block text-sm font-semibold text-stone-800">검색</span>
+            <input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="제목이나 기술 이름" className="w-full rounded-xl border border-stone-300 bg-[#fbfaf7] px-4 py-3 text-base text-stone-900" />
           </label>
           <div className="mb-6 flex flex-wrap gap-2" aria-label="기술 노트 태그 필터">
             {tags.map((tag) => {
@@ -56,8 +56,8 @@ export default function NotesExplorer({ notes }: { notes: Note[] }) {
         </>
       )}
       {filteredNotes.length === 0 && <div className="rounded-xl border border-stone-300 p-6 text-stone-600">
-        <p>검색 결과가 없습니다. 다른 검색어나 태그를 선택해 주세요.</p>
-        <button type="button" onClick={() => { setQuery(""); setSelectedTag("전체"); }} className="mt-3 font-semibold text-emerald-800 underline">전체 노트 보기</button>
+        <p>찾는 글이 없습니다.</p>
+        <button type="button" onClick={() => { setQuery(""); setSelectedTag("전체"); }} className="mt-3 font-semibold text-emerald-800 underline">전체 보기</button>
       </div>}
       <div className="divide-y-0">
         {filteredNotes.map((note) => (

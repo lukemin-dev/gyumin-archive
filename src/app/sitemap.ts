@@ -27,7 +27,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     url: `${baseUrl}/projects/${project.slug}`,
     lastModified: new Date(),
     changeFrequency: "monthly" as const,
-    priority: project.featured ? 0.8 : 0.6,
+    priority: 0.6,
   }));
 
   const noteRoutes = notes.map((note) => ({

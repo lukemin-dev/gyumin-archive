@@ -32,7 +32,7 @@ export function GET() {
       <channel>
         <title>이규민 기술 노트</title>
         <link>${siteUrl}/notes</link>
-        <description>프로젝트에서 부딪힌 문제와 해결 과정을 기록한 기술 노트입니다.</description>
+        <description>작업하다 막혔던 문제와 해결한 방법을 적어 둡니다.</description>
         <language>ko-KR</language>
         ${items}
       </channel>

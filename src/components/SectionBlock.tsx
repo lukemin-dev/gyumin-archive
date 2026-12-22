@@ -1,23 +1,13 @@
 interface SectionBlockProps {
   title: string;
   children: React.ReactNode;
-  className?: string;
-  description?: string;
 }
 
-export default function SectionBlock({
-  title,
-  children,
-  className,
-  description,
-}: SectionBlockProps) {
+export default function SectionBlock({ title, children }: SectionBlockProps) {
   return (
-    <section className={`mb-14 ${className ?? ""}`}>
-      <div className="mb-5">
-        <h2 className="text-xl font-bold tracking-tight text-slate-950">{title}</h2>
-        {description && <p className="mt-1 text-sm text-stone-600">{description}</p>}
-      </div>
-      {children}
+    <section className="grid gap-4 border-t border-stone-300 py-8 sm:grid-cols-[10rem_1fr] sm:gap-8">
+      <h2 className="text-lg font-bold text-stone-950">{title}</h2>
+      <div className="text-base leading-8 text-stone-700">{children}</div>
     </section>
   );
 }
