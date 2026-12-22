@@ -112,7 +112,7 @@ export const projects: Project[] = [
       "아날로그 값을 읽을 수 있게 ADC를 달고 나서야 값이 조금씩 변하는 걸 볼 수 있었습니다. 실제 화재 데이터는 구하기 어려워서, 정상일 때 모은 값으로 IsolationForest를 학습시키고 거기서 벗어나면 이상으로 보게 했습니다. 서버는 정해 둔 기준을 넘었는지와 모델의 이상 점수를 함께 돌려줍니다.",
     ],
     result: "센서 값이 바뀌면 서버의 판정과 앱의 그래프, 경고 이력까지 함께 바뀝니다. 라이터 가스를 가까이 대는 시험을 100번 했을 때 90번 넘게 이상으로 잡아냈습니다. 놓친 건 센서와 거리가 멀 때였습니다.",
-    regret: "가스를 대 본 시험이라 실제 화재를 얼마나 잘 잡는지는 아직 모릅니다. 관리자 API 인증과 푸시 알림도 넣어야 합니다.",
+    regret: "가스를 대 본 시험이라 실제 화재를 얼마나 잘 잡는지는 아직 모릅니다. 서버에 HTTPS를 적용하고, 위험할 때 휴대폰으로 푸시 알림도 보내야 합니다.",
     githubUrl: "https://github.com/lukemin-dev/warehouse-fire-anomaly-monitor",
     links: [
       { label: "시스템 구성도", href: "https://github.com/lukemin-dev/warehouse-fire-anomaly-monitor/blob/main/docs/architecture.md" },
@@ -137,7 +137,7 @@ export const projects: Project[] = [
       "여러 명이 동시에 보내면 어느 스레드에서 문제가 났는지 찾기 어려웠습니다. 그래서 시간, 스레드 이름, 이벤트 종류를 로그에 같이 남겼습니다.",
     ],
     result: "긴 메시지도 잘리지 않고 도착합니다. 팀원들과 같은 형식의 로그를 보게 되면서 문제를 찾기도 쉬워졌습니다.",
-    regret: "공개한 코드는 2026년에 다시 만든 버전입니다. 접속자가 몰리거나 연결이 끊기는 상황은 아직 시험해 보지 못했습니다.",
+    regret: "공개한 코드는 2026년에 다시 만든 버전입니다. 접속자가 몰리거나 네트워크가 갑자기 끊기는 상황은 아직 시험해 보지 못했습니다.",
     githubUrl: "https://github.com/lukemin-dev/multichat-java",
   },
   {
@@ -158,7 +158,7 @@ export const projects: Project[] = [
       "처음에는 한 클래스에 다 넣었다가 코드가 길어져서 Controller, Service, Repository로 나눴습니다. 에러 응답은 GlobalExceptionHandler에 모아 같은 형식으로 내려가게 했습니다.",
     ],
     result: "등록부터 검색까지 되는 API 서버를 완성했습니다. API 문서는 Swagger로 볼 수 있습니다.",
-    regret: "H2 메모리 DB를 써서 서버를 끄면 데이터가 사라집니다. MySQL로 바꾸고 로그인도 붙일 생각입니다.",
+    regret: "로그인이 없어서 사람마다 질문을 따로 관리할 수 없습니다. 그래서 지금은 내 컴퓨터에서 혼자 쓰는 용도입니다.",
     githubUrl: "https://github.com/lukemin-dev/backend-interview-tracker",
     links: [
       { label: "API 명세", href: "https://github.com/lukemin-dev/backend-interview-tracker/blob/main/docs/02-design/api-spec.md" },
@@ -182,7 +182,7 @@ export const projects: Project[] = [
       "숨김 파일은 건드리지 않고, 무엇을 어디로 옮겼는지는 로그 파일에 남깁니다.",
     ],
     result: "Windows, macOS, Linux에서 쓸 수 있습니다.",
-    regret: "되돌리기 기능이 없는 게 가장 아쉽습니다. 분류 기준을 직접 정하는 설정도 넣고 싶습니다.",
+    regret: "되돌리기는 마지막에 옮긴 파일만 됩니다. 정리하면서 만든 폴더도 비어 있으면 그대로 남습니다.",
     githubUrl: "https://github.com/lukemin-dev/file-organizer-agent",
   },
   {
