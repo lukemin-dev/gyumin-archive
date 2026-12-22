@@ -13,7 +13,7 @@ npm install
 npm run dev
 ```
 
-브라우저에서 `http://localhost:3000`을 엽니다. 커밋하기 전에는 `npm run lint`와 `npm run build`를 돌립니다.
+브라우저에서 `http://localhost:3000`을 엽니다. 커밋하기 전에는 `npm run lint`, `npm test`, `npm run build`를 돌립니다.
 
 ## 내용 고치기
 
@@ -26,6 +26,12 @@ npm run dev
 
 `public/resume.pdf`는 `scripts/generate_resume.py`로 만듭니다. 스크립트를 고쳐 `main`에 올리면 GitHub Actions가 PDF를 다시 만들어 커밋합니다.
 
+## 링크 확인
+
+`npm run check:links`는 사이트와 이력서에 적은 GitHub 링크가 열리는지 GitHub REST API로 확인합니다. 저장소가 공개인지, 링크한 파일이 그 브랜치에 있는지를 봅니다. pull request를 올릴 때와 매주 월요일에 GitHub Actions에서도 돌립니다.
+
+종료 코드가 1이면 깨진 링크가 있다는 뜻입니다. 2면 깨진 링크는 없지만 API가 답을 주지 않아 확인하지 못한 링크가 있다는 뜻입니다.
+
 ## 폴더
 
 ```text
@@ -35,7 +41,7 @@ src/data/         내용
 src/lib/          Markdown 파일을 읽어 내용과 합치는 코드
 content/          GitHub 웹에서 추가하는 Markdown 파일
 public/           이미지와 이력서 PDF
-scripts/          이력서 생성 스크립트
+scripts/          이력서 생성, 링크 확인 스크립트
 ```
 
 코드를 처음 읽는다면 [docs/code-walkthrough.md](docs/code-walkthrough.md)부터 보면 됩니다.

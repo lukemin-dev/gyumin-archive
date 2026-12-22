@@ -1,0 +1,29 @@
+name: Check GitHub links
+
+on:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    # 매주 월요일 09:17 (한국 시간)
+    - cron: "17 0 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Check links
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: npm run check:links
