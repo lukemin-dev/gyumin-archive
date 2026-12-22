@@ -67,10 +67,10 @@ content/activities/  활동 Markdown
 정적 파일 폴더입니다.
 
 - `resume.pdf`: 이력서 PDF
-- `images/images.jpg`: 프로필 이미지
-- SVG 파일들: 기본 아이콘 이미지
+- `images/profile.jpg`: 프로필 사진
+- `projects/covers/`: 프로젝트 카드 그림
 
-Next.js에서는 `public` 안의 파일을 `/resume.pdf`, `/images/images.jpg`처럼 바로 접근할 수 있습니다.
+Next.js에서는 `public` 안의 파일을 `/resume.pdf`, `/images/profile.jpg`처럼 바로 접근할 수 있습니다.
 
 ### src
 
@@ -150,13 +150,13 @@ Header
 `src/components/Header.tsx`는 상단 메뉴입니다.
 
 ```text
-홈
 프로젝트
-경험
-활동
+경력
+기술 노트
 소개
 이력서
-EN Summary
+EN
+JP
 ```
 
 `usePathname()`으로 현재 주소를 확인하고, 현재 페이지 메뉴는 더 진하게 표시합니다.
@@ -191,12 +191,14 @@ src/data/projects.ts
 `src/data`는 코드로 관리하는 기본 데이터입니다.
 
 ```text
-profile.ts      이름, 소개, 이메일, 기술 스택
-projects.ts     프로젝트 기본 데이터
-experience.ts   인턴십/경험 데이터
-activities.ts   활동 데이터
-courses.ts      교육/과정 데이터
-notes.ts        노트 기본 데이터
+profile.ts          이름, 소개, 이메일, 학력, 수상, 외국어
+portfolio.ts        써 본 기술, 인턴 때 한 일로 묶을 프로젝트, 이력서 수정일
+projects.ts         프로젝트
+project-visuals.ts  프로젝트 카드 그림과 상세 페이지 그림
+experience.ts       경력
+activities.ts       대외활동
+courses.ts          교육
+notes.ts            기술 노트
 ```
 
 예를 들어 이름, 프로필 이미지, GitHub 링크를 바꾸고 싶으면 `profile.ts`를 봅니다.
@@ -210,9 +212,9 @@ notes.ts        노트 기본 데이터
 ```md
 ---
 title: "프로젝트 이름"
+org: "개인 프로젝트"
 period: "2026"
-theme: "한 줄 요약"
-featured: true
+summary: "한두 문장 소개"
 ---
 
 본문을 씁니다.
@@ -277,7 +279,7 @@ Markdown 파일을 `Project` 타입 데이터로 바꿉니다.
 
 ```text
 projects 가져오기
--> featured 프로젝트와 나머지 프로젝트 분리
+-> 인턴 때 한 일(portfolio.ts의 internshipWork)과 나머지로 나누기
 -> ProjectCard로 목록 출력
 ```
 
@@ -331,12 +333,13 @@ projects 가져오기
 ```text
 slug
 title
+org
 period
-theme
-problem
-myContribution
+summary
+background
+work
+process
 result
-interviewPoints
 ```
 
 타입이 있으면 좋은 점은 데이터를 잘못 넣었을 때 미리 오류를 잡기 쉽다는 것입니다.
@@ -346,7 +349,8 @@ interviewPoints
 목적별로 보면 아래 파일을 수정하면 됩니다.
 
 ```text
-프로필 이름/소개/기술 스택 변경 -> src/data/profile.ts
+이름/소개/학력 변경 -> src/data/profile.ts
+써 본 기술 변경 -> src/data/portfolio.ts
 프로젝트 코드 데이터 변경 -> src/data/projects.ts
 프로젝트 Markdown 추가 -> content/projects/*.md
 노트 추가 -> content/notes/*.md
@@ -354,7 +358,7 @@ interviewPoints
 상단 메뉴 변경 -> src/components/Header.tsx
 메인 화면 변경 -> src/app/page.tsx
 전체 레이아웃 변경 -> src/app/layout.tsx
-이력서 교체 -> public/resume.pdf
+이력서 변경 -> scripts/generate_resume.py
 ```
 
 ## 16. 공부하면서 직접 해볼 것
@@ -376,7 +380,7 @@ npm run build
 작게 수정해보기:
 
 ```text
-1. src/data/profile.ts에서 tagline 한 줄 바꾸기
+1. src/data/profile.ts에서 bio 한 줄 바꾸기
 2. content/notes에 새 Markdown 파일 추가하기
 3. /notes에서 새 글이 보이는지 확인하기
 4. content/projects에 새 프로젝트 추가하기

@@ -1,117 +1,41 @@
-# Gyumin Archive
+# 이규민 포트폴리오
 
 [![CI](https://github.com/lukemin-dev/gyumin-archive/actions/workflows/ci.yml/badge.svg)](https://github.com/lukemin-dev/gyumin-archive/actions/workflows/ci.yml)
 
-Cloud, backend, and automation-focused portfolio for Gyumin Lee.
+https://gyumin-archive.vercel.app
 
-This site organizes projects, internships, activities, courses, and notes around the problems each experience solved. The goal is to show not only finished outputs, but also the reasoning behind the work: what was repeated, what was automated, and what was measured.
+인턴으로 한 일과 수업·개인 프로젝트, 작업하며 적어 둔 글을 모은 사이트입니다. Next.js로 만들었고 Vercel에 배포합니다.
 
-## Highlights
-
-- Project case studies for backend APIs, automation tools, and operational workflows
-- Internship and activity records with concrete responsibilities and results
-- Resume and portfolio pages built with Next.js App Router
-- Minimal, text-first UI designed for quick scanning by reviewers
-
-## Tech Stack
-
-- Next.js 16
-- React 19
-- TypeScript
-- Tailwind CSS 4
-- ESLint
-
-## Local Development
+## 실행
 
 ```bash
 npm install
 npm run dev
 ```
 
-Open `http://localhost:3000` in your browser.
+브라우저에서 `http://localhost:3000`을 엽니다. 커밋하기 전에는 `npm run lint`와 `npm run build`를 돌립니다.
 
-## GitHub에서 콘텐츠 추가하기
+## 내용 고치기
 
-이 사이트는 컴퓨터에 프로젝트 파일이 없어도 GitHub 웹사이트에서 직접 수정할 수 있습니다.  
-새 글, 프로젝트, 활동을 추가하면 Vercel이 자동으로 다시 배포합니다.
+- `src/data/*.ts`: 경력, 프로젝트, 글, 활동의 원본입니다.
+- `content/**/*.md`: 컴퓨터 없이 GitHub 웹에서 글을 추가할 때 씁니다. 순서는 [content/README.md](content/README.md)에 있고, 양식은 각 폴더의 `_README.md`에 있습니다.
 
-### 새 노트 추가
+`main`에 올리면 Vercel이 보통 1~3분 안에 배포합니다.
 
-1. GitHub 저장소에서 `content/notes` 폴더로 들어갑니다.
-2. `Add file` -> `Create new file`을 누릅니다.
-3. 파일 이름을 `my-new-note.md`처럼 입력합니다.
-4. `content/notes/_README.md`에 있는 양식을 복사해서 붙여넣습니다.
-5. 제목, 날짜, 요약, 태그, 본문을 수정합니다.
-6. 아래의 `Commit changes` 버튼을 누릅니다.
+## 이력서
 
-예시:
+`public/resume.pdf`는 `scripts/generate_resume.py`로 만듭니다. 스크립트를 고쳐 `main`에 올리면 GitHub Actions가 PDF를 다시 만들어 커밋합니다.
 
-```md
----
-title: "새로 배운 점"
-date: "2026-06-11"
-summary: "목록에 보일 짧은 요약"
-tags: ["Backend", "DevOps"]
----
-
-# 새로 배운 점
-
-여기에 본문을 씁니다.
-```
-
-저장하면 `/notes/my-new-note` 주소로 상세 페이지가 자동 생성됩니다.
-
-### 새 프로젝트 추가
-
-1. `content/projects` 폴더로 들어갑니다.
-2. `Add file` -> `Create new file`을 누릅니다.
-3. 파일 이름을 `my-project.md`처럼 입력합니다.
-4. `content/projects/_README.md` 양식을 복사해서 채웁니다.
-5. `Commit changes`를 누릅니다.
-
-프로젝트는 `/projects/my-project` 주소로 상세 페이지가 자동 생성됩니다.
-
-### 새 활동 추가
-
-1. `content/activities` 폴더로 들어갑니다.
-2. `Add file` -> `Create new file`을 누릅니다.
-3. 파일 이름을 `my-activity.md`처럼 입력합니다.
-4. `content/activities/_README.md` 양식을 복사해서 채웁니다.
-5. `Commit changes`를 누릅니다.
-
-### 파일 이름 규칙
-
-- 영어 소문자, 숫자, 하이픈을 사용하는 것을 추천합니다.
-- 좋은 예: `java-study-note.md`, `crosslink-retrospective.md`
-- 피할 예: `새 글.md`, `My New Note.md`
-- `_README.md`처럼 밑줄로 시작하는 파일은 사이트에 표시되지 않습니다.
-
-### 배포 확인
-
-GitHub에서 `Commit changes`를 누르면 Vercel이 자동으로 배포합니다. 보통 1~3분 뒤 [https://gyumin-archive.vercel.app/](https://gyumin-archive.vercel.app/)에서 확인할 수 있습니다.
-
-## 코드 구조 설명
-
-폴더별 역할과 Next.js 코드 흐름은 `docs/code-walkthrough.md`에서 확인할 수 있습니다.
-
-## Verification
-
-```bash
-npm run lint
-npm run build
-```
-
-## Structure
+## 폴더
 
 ```text
-src/app/          App Router pages and metadata
-src/components/   Shared UI components
-content/          Markdown files that can be edited from GitHub
-src/data/         Portfolio content data
-src/types/        Shared TypeScript types
-public/           Static assets
+src/app/          페이지
+src/components/   화면 조각
+src/data/         내용
+src/lib/          Markdown 파일을 읽어 내용과 합치는 코드
+content/          GitHub 웹에서 추가하는 Markdown 파일
+public/           이미지와 이력서 PDF
+scripts/          이력서 생성 스크립트
 ```
 
-## Deployment
-
-The project is intended for deployment on Vercel.
+코드를 처음 읽는다면 [docs/code-walkthrough.md](docs/code-walkthrough.md)부터 보면 됩니다.

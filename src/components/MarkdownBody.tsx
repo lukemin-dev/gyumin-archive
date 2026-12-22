@@ -84,7 +84,7 @@ export default function MarkdownBody({ content }: MarkdownBodyProps) {
 
     if (line.startsWith("# ")) {
       blocks.push(
-        <h2 key={blocks.length} className="text-2xl font-bold text-gray-900">
+        <h2 key={blocks.length} className="pt-4 text-2xl font-bold text-stone-950">
           {inlineMarkdown(line.slice(2))}
         </h2>,
       );
@@ -94,7 +94,7 @@ export default function MarkdownBody({ content }: MarkdownBodyProps) {
 
     if (line.startsWith("## ")) {
       blocks.push(
-        <h3 key={blocks.length} className="text-xl font-semibold text-gray-900">
+        <h3 key={blocks.length} className="pt-4 text-xl font-bold text-stone-950">
           {inlineMarkdown(line.slice(3))}
         </h3>,
       );
@@ -104,7 +104,7 @@ export default function MarkdownBody({ content }: MarkdownBodyProps) {
 
     if (line.startsWith("### ")) {
       blocks.push(
-        <h4 key={blocks.length} className="text-lg font-semibold text-gray-900">
+        <h4 key={blocks.length} className="pt-2 text-lg font-semibold text-stone-950">
           {inlineMarkdown(line.slice(4))}
         </h4>,
       );
@@ -123,7 +123,7 @@ export default function MarkdownBody({ content }: MarkdownBodyProps) {
       blocks.push(
         <ul
           key={blocks.length}
-          className="list-disc space-y-1 pl-5 text-gray-700"
+          className="list-disc space-y-1 pl-5 text-base leading-8 text-stone-700"
         >
           {items.map((item) => (
             <li key={item}>{inlineMarkdown(item)}</li>
@@ -144,7 +144,7 @@ export default function MarkdownBody({ content }: MarkdownBodyProps) {
       blocks.push(
         <ol
           key={blocks.length}
-          className="list-decimal space-y-1 pl-5 text-gray-700"
+          className="list-decimal space-y-1 pl-5 text-base leading-8 text-stone-700"
         >
           {items.map((item) => (
             <li key={item}>{inlineMarkdown(item)}</li>
@@ -167,7 +167,7 @@ export default function MarkdownBody({ content }: MarkdownBodyProps) {
     }
 
     blocks.push(
-      <p key={blocks.length} className="leading-7 text-gray-700">
+      <p key={blocks.length} className="text-base leading-8 text-stone-700">
         {inlineMarkdown(paragraphLines.join(" "))}
       </p>,
     );

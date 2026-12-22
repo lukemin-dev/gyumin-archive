@@ -41,6 +41,10 @@ body {
   text-rendering: optimizeLegibility;
 }
 
+:lang(ja) {
+  word-break: normal;
+}
+
 ::selection {
   background-color: #d8e6dc;
   color: #173f35;

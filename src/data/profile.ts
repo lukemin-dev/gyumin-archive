@@ -1,108 +1,28 @@
 import type { Profile } from "@/types";
 
 export const profile: Profile = {
-  "name": "이규민",
-  "nameEn": "Gyumin Lee",
-  "title": "Backend · Cloud · Automation Engineer",
-  "tagline": "금호타이어 생산연구IT 인턴 · DB 전환과 업무 자동화",
-  "bio": "금호타이어 생산연구IT 인턴(2026.09–12)으로 사내 시스템의 DB 전환과 업무 자동화를 맡았습니다. 그 전에는 한국생산기술연구원에서 촬영 누락 원인을 추적했고, 일본 Crosslink에서 SEO 데이터 처리와 보고서 생성을 자동화했습니다.",
-  "email": "lgmlgm227@naver.com",
-  "github": "https://github.com/lukemin-dev",
-  "portfolioRepo": "https://github.com/lukemin-dev/gyumin-archive",
-  "image": "/images/images.jpg",
-  "education": [
-    {
-      "school": "전남대학교",
-      "major": "컴퓨터공학과",
-      "period": "2023.03 - 2027.02 졸업예정",
-      "gpa": "4.23/4.5"
-    }
+  name: "이규민",
+  nameEn: "Gyumin Lee",
+  bio: [
+    "전남대학교에서 컴퓨터공학을 공부하고 있고, 2027년 2월에 졸업합니다.",
+    "2026년에는 금호타이어, 한국생산기술연구원, 일본 Crosslink에서 인턴으로 일했습니다. 사내 시스템의 DB를 옮기거나 손으로 하던 일을 프로그램으로 바꾸는 일을 주로 했습니다. 백엔드 개발과 클라우드에 관심이 많습니다.",
   ],
-  "awards": [
-    {
-      "title": "성적우수상 7학기 연속",
-      "organization": "전남대학교",
-      "date": "2023-1학기 - 2026-1학기",
-      "description": "2023년 1학기부터 2026년 1학기까지 7학기 연속 성적우수상"
-    },
-    {
-      "title": "수원시장학재단 제20기 장학생",
-      "organization": "수원시장학재단",
-      "date": "2025.06.16",
-      "description": "2025년 제20기 장학생 선발"
-    }
+  email: "lgmlgm227@naver.com",
+  github: "https://github.com/lukemin-dev",
+  portfolioRepo: "https://github.com/lukemin-dev/gyumin-archive",
+  image: "/images/profile.jpg",
+  education: {
+    school: "전남대학교",
+    major: "컴퓨터공학과",
+    period: "2023.03 - 2027.02 졸업예정",
+    gpa: "4.23/4.5 (학과 수석)",
+  },
+  awards: [
+    "성적우수상 7학기 연속 (2023년 1학기 - 2026년 1학기)",
+    "수원시장학재단 제20기 장학생 (2025년)",
   ],
-  "skills": [
-    {
-      "category": "Backend",
-      "items": [
-        "Java",
-        "Spring Boot",
-        "Python",
-        "Flask",
-        "REST API",
-        "SQL",
-        "SQLite"
-      ]
-    },
-    {
-      "category": "Cloud & Infra",
-      "items": [
-        "AWS EC2",
-        "Linux",
-        "systemd",
-        "Git",
-        "GitHub Actions"
-      ]
-    },
-    {
-      "category": "AI & Automation",
-      "items": [
-        "scikit-learn",
-        "GSC API",
-        "Google Sheets API",
-        "Gemini API",
-        "ROS2",
-        "FAST-LIO"
-      ]
-    },
-    {
-      "category": "Engineering Practice",
-      "items": [
-        "Input Validation",
-        "Retry",
-        "Checkpointing",
-        "Logging",
-        "Testing"
-      ]
-    },
-    {
-      "category": "Computer Science",
-      "items": [
-        "Data Structures",
-        "Algorithms",
-        "Operating Systems",
-        "Database",
-        "Network"
-      ]
-    }
+  languages: [
+    { name: "일본어", description: "일상 대화와 업무 소통이 가능합니다. 오사카대학교에서 연수를 했고, 일본 회사에서 인턴으로 일했습니다." },
+    { name: "영어", description: "개발 문서와 API 문서를 읽습니다. OPIc IM1" },
   ],
-  "interests": [
-    "백엔드 시스템",
-    "클라우드 인프라",
-    "업무 자동화",
-    "AI 비전"
-  ],
-  "languages": [
-    {
-      "name": "영어",
-      "capability": "영문 기술 문서·API 문서 독해",
-      "evidence": "영문 문서를 참고한 프로젝트 개발 · OPIc IM1"
-    },
-    {
-      "name": "일본어",
-      "capability": "일상 및 협업 상황 소통",
-      "evidence": "일본 기업 인턴십과 오사카대학교 J-SHIP 교류 경험"
-    }
-  ]
 };

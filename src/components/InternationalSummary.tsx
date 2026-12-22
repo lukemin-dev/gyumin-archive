@@ -1,49 +1,160 @@
 import Link from "next/link";
+import SectionBlock from "@/components/SectionBlock";
 import { profile } from "@/data/profile";
-import { updatedAt } from "@/data/portfolio";
 
 const copy = {
   en: {
-    name: "Gyumin Lee", intro: "I am a Computer Engineering student at Chonnam National University, graduating in February 2027. From September to December 2026 I worked as a Manufacturing IT Intern at Kumho Tire, moving internal systems from MSSQL to PostgreSQL and automating routine tasks with Python.",
-    work: "Internship work", personal: "Coursework and personal projects", education: "Education", language: "Languages and activities", detail: "Project details in Korean", resume: "Resume (Korean PDF)", updated: "Updated",
-    entries: [
-      { company: "Kumho Tire", period: "Oct – Nov 2026", role: "Manufacturing IT Intern", slug: "edms-postgresql-migration", title: "Moving a quality document system to PostgreSQL", text: "Moved the system from MSSQL to PostgreSQL without changing its screens or workflow. I converted and verified the SQL for 6 of the 11 menus; a second intern handled the rest. I ran the same searches on both databases, compared row counts and key fields, and separated SQL errors from differences in the source data. The PostgreSQL version went live in November 2026." },
-      { company: "Kumho Tire", period: "Sep – Oct 2026", role: "Manufacturing IT Intern", slug: "plm-account-recovery", title: "PLM account deprovisioning", text: "Matched users across HR, groupware and PLM, then implemented license and role revocation, account deactivation and result emails. I also converted my assigned KCEM queries from MSSQL to PostgreSQL and accompanied MES/POP site visits." },
-      { company: "Korea Institute of Industrial Technology", period: "Jul – Aug 2026", role: "Research Intern", slug: "kitech-vision-plc-validation", title: "Tracing missing image captures", text: "Checked the signal path from the LR-Z sensor through PLC I/O to the camera trigger. After changing the sensor response time from 50 ms to 10 ms and adjusting PLC output conditions, I verified flash activation and data records for all 8,092 onions in a subsequent run." },
-      { company: "Crosslink · Japan", period: "Jan – Feb 2026", role: "Software Automation Intern", slug: "seo-automation", title: "SEO data and report automation", text: "Connected Google Search Console, Google Sheets and Gemini APIs in Python to collect and process data, prioritize work, and generate improvement drafts and reports. Added input validation, retries and checkpoints so interrupted work could resume. A recorded automated run took about ten seconds, excluding human review." },
+    name: "Gyumin Lee",
+    intro: [
+      "I'm a senior in Computer Engineering at Chonnam National University in South Korea, graduating in February 2027.",
+      "In 2026 I interned at Kumho Tire, the Korea Institute of Industrial Technology, and Crosslink in Yokohama, Japan. Most of the work was moving internal systems to a new database and replacing manual work with small programs. I'm interested in backend and cloud work.",
+    ],
+    labels: { work: "Internships", projects: "Projects", education: "Education", languages: "Languages", activities: "Activities", detail: "Read more (Korean)", resume: "Resume (PDF, Korean)" },
+    work: [
+      {
+        slug: "edms-postgresql-migration",
+        title: "Moving a quality document system to PostgreSQL",
+        where: "Kumho Tire, Oct - Nov 2026",
+        text: "Kumho Tire moved its quality document system from MSSQL to PostgreSQL without changing the screens. I rewrote and checked the SQL for 6 of the 11 menus, and another intern did the rest. When the two databases returned different row counts, I compared them document by document to see whether the query or the data was off. The new version went live in November 2026.",
+      },
+      {
+        slug: "plm-account-recovery",
+        title: "Removing PLM access for people who left",
+        where: "Kumho Tire, Sep - Oct 2026",
+        text: "A Python program that finds the PLM accounts of people who have left the company, removes their licenses and roles, and emails the result to the person in charge. It checks twice that an account belongs to the right person before changing anything.",
+      },
+      {
+        slug: "kitech-vision-plc-validation",
+        title: "Finding missed photos on a sorting line",
+        where: "Korea Institute of Industrial Technology, Jul - Aug 2026",
+        text: "On a produce sorting line, 20 of the first 100 items were missing a photo or a record. I followed the signal from the sensor to the PLC to the camera to see where it stopped, then cut the sensor response time from 50 ms to 10 ms and changed the PLC output conditions. In the run after that, all 8,092 onions were photographed and recorded.",
+      },
+      {
+        slug: "seo-automation",
+        title: "Automating SEO reports",
+        where: "Crosslink (Japan), Jan - Feb 2026",
+        text: "A Python program that collects data from Google Search Console and Google Sheets, drafts improvements with Gemini, and writes the report. By hand this took two to three days. An automated run takes about ten seconds, not counting the time someone spends reviewing it. If it hits the API limit, it picks up from the last finished step.",
+      },
     ],
     projects: [
-      { slug: "java-socket", title: "Java Socket messaging", text: "Length-prefixed messages, receive buffering and session logs, checked with three unit tests. The public code is a 2026 rewrite of a 2023 course project." },
-      { slug: "warehouse-fire-anomaly-monitor", title: "Sensor monitoring prototype", text: "Raspberry Pi, Flask, SQLite, AWS EC2 and a mobile dashboard. Checked that changed sensor readings reached stored results, graphs and alert history." },
+      {
+        slug: "warehouse-fire-anomaly-monitor",
+        title: "Warehouse fire monitor",
+        where: "Capstone project, 2026",
+        text: "A Raspberry Pi reads gas and flame sensors every two seconds and sends the values to a server on AWS. The app draws the graph and shows a warning when the readings look unusual.",
+      },
+      {
+        slug: "java-socket",
+        title: "Java chat server",
+        where: "Course project, 2023",
+        text: "Long messages used to arrive in pieces, so each message now starts with its length. The public code is a 2026 rewrite.",
+      },
     ],
-    school: "Chonnam National University · Computer Engineering", graduation: "Expected graduation: February 2027", awards: "Academic Excellence Awards for seven consecutive semesters, Spring 2023–Spring 2026.",
-    languages: ["English: reading technical and API documentation.", "Japanese: everyday and collaborative communication during an internship in Japan and Osaka University's J-SHIP program.", "294.5 hours of academic mentoring through a university youth education support program."],
+    education: ["Computer Engineering, Chonnam National University", "March 2023 - February 2027 (expected)", "GPA 4.23/4.5, first in the department", "Academic excellence award for seven semesters in a row"],
+    languages: ["Korean: native", "Japanese: everyday and work conversation. I spent a month at Osaka University (J-SHIP) and interned at a Japanese company.", "English: I read technical documents. OPIc IM1."],
+    activities: "I taught English to elementary school students at a local children's center for 294.5 hours in total.",
   },
   jp: {
-    name: "イ・ギュミン", intro: "全南大学でコンピュータ工学を専攻し、2027年2月に卒業予定です。2026年9月から12月まで、クムホタイヤの生産・研究IT部門でインターンとして働き、社内システムのMSSQLからPostgreSQLへの移行と、Pythonによる定型業務の自動化を担当しました。",
-    work: "インターンで担当した仕事", personal: "授業・個人開発", education: "学歴", language: "語学・活動", detail: "韓国語の詳細を見る", resume: "履歴書（韓国語PDF）", updated: "更新",
-    entries: [
-      { company: "クムホタイヤ", period: "2026年10月 – 11月", role: "生産・研究ITインターン", slug: "edms-postgresql-migration", title: "品質文書管理システムのPostgreSQL移行", text: "画面と業務の流れは変えずに、DBをMSSQLからPostgreSQLへ移行しました。11メニューのうち6メニューを担当し、SQLの書き換えと検証を行いました。同じ条件で両方のDBを検索して件数と主要項目を比較し、SQLの誤りと元データの違いを切り分けました。2026年11月に本番環境へ反映されました。" },
-      { company: "クムホタイヤ", period: "2026年9月 – 10月", role: "生産・研究ITインターン", slug: "plm-account-recovery", title: "PLM退職者アカウントの権限回収", text: "人事DB・グループウェア・PLMのユーザー情報を照合し、License・Roleの回収、アカウントの無効化、結果のメール通知を実装しました。KCEMでも担当範囲のSQLをPostgreSQLへ移行し、担当者に同行してMES・POPの現場を見学しました。" },
-      { company: "韓国生産技術研究院", period: "2026年7月 – 8月", role: "研究インターン", slug: "kitech-vision-plc-validation", title: "撮影漏れの原因調査と確認", text: "LR-Zセンサー、PLC入出力、カメラトリガーの順に信号を確認しました。センサーの応答時間を50msから10msに変更し、PLCの出力条件を調整した後、タマネギ8,092個すべてのフラッシュ動作とデータ記録を確認しました。" },
-      { company: "Crosslink · 日本", period: "2026年1月 – 2月", role: "ソフトウェア自動化インターン", slug: "seo-automation", title: "SEOデータ処理とレポート作成の自動化", text: "PythonでGoogle Search Console・Google Sheets・Gemini APIを連携し、データ収集・整理・優先順位の計算から改善案とレポートの生成まで自動化しました。入力検証、再試行、チェックポイントを実装し、中断後も処理を再開できるようにしました。記録した自動実行時間は約10秒で、人による確認時間は含みません。" },
+    name: "イ・ギュミン",
+    intro: [
+      "韓国の全南大学でコンピュータ工学を学んでいます。2027年2月に卒業予定です。",
+      "2026年はクムホタイヤ、韓国生産技術研究院、横浜のCrosslinkでインターンをしました。社内システムのデータベース移行や、手作業をプログラムに置き換える仕事が中心でした。バックエンド開発とクラウドに関心があります。",
+    ],
+    labels: { work: "インターン", projects: "授業・個人開発", education: "学歴", languages: "語学", activities: "活動", detail: "詳しく見る（韓国語）", resume: "履歴書（PDF、韓国語）" },
+    work: [
+      {
+        slug: "edms-postgresql-migration",
+        title: "品質文書管理システムをPostgreSQLに移行",
+        where: "クムホタイヤ、2026年10月 - 11月",
+        text: "社内で使う品質文書管理システムのDBを、画面は変えずにMSSQLからPostgreSQLに移しました。11のメニューのうち6つを担当し、SQLを書き直して結果を確認しました。残りはもう一人のインターンが担当しました。2つのDBで件数が合わないときは、文書を突き合わせて、クエリの問題なのかデータの違いなのかを調べました。2026年11月に本番環境へ反映されました。",
+      },
+      {
+        slug: "plm-account-recovery",
+        title: "退職者のPLMアカウント整理を自動化",
+        where: "クムホタイヤ、2026年9月 - 10月",
+        text: "退職した人のPLMアカウントを探して権限を外し、結果を担当者にメールで送るPythonプログラムです。別の人の権限を外さないように、本人かどうかを2回確認してから処理します。",
+      },
+      {
+        slug: "kitech-vision-plc-validation",
+        title: "農産物の選別ラインで撮影漏れを改善",
+        where: "韓国生産技術研究院、2026年7月 - 8月",
+        text: "農産物の自動選別ラインで、最初の100個のうち20個に撮影か記録の漏れがありました。センサー、PLC、カメラの順に信号を追って原因を絞り込み、センサーの応答時間を50msから10msに縮め、PLCの出力条件も直しました。その後の運転では、玉ねぎ8,092個すべてが撮影され、記録も残りました。",
+      },
+      {
+        slug: "seo-automation",
+        title: "SEOレポートの作成を自動化",
+        where: "Crosslink（横浜）、2026年1月 - 2月",
+        text: "Google Search ConsoleとGoogle Sheetsからデータを集め、Geminiで改善案の下書きを作り、レポートにまとめるPythonプログラムです。手作業で2〜3日かかっていた作業が、自動実行なら約10秒で終わります（人が確認する時間は別です）。APIの上限で止まっても、止まったところから再開できます。",
+      },
     ],
     projects: [
-      { slug: "java-socket", title: "Java Socket通信", text: "長さヘッダー、受信バッファ、セッションログを使ったメッセージ処理。単体テスト3件で動作を確認しました。公開コードは2023年の授業課題を2026年に作り直したものです。" },
-      { slug: "warehouse-fire-anomaly-monitor", title: "センサーモニタリングの試作", text: "Raspberry Pi・Flask・SQLite・AWS EC2・モバイル画面を連携。変更したセンサー値が保存結果、グラフ、警告履歴に反映されることを確認しました。" },
+      {
+        slug: "warehouse-fire-anomaly-monitor",
+        title: "倉庫の火災検知システム",
+        where: "大学のチーム開発、2026年",
+        text: "Raspberry Piでガスと炎のセンサーを2秒ごとに読み取り、AWSのサーバーに送ります。普段と違う値が出ると、アプリに警告が出ます。",
+      },
+      {
+        slug: "java-socket",
+        title: "Javaチャットサーバー",
+        where: "授業課題、2023年",
+        text: "長いメッセージが途中で切れる問題を、先頭に長さを付けることで解決しました。公開しているコードは2026年に作り直したものです。",
+      },
     ],
-    school: "全南大学 · コンピュータ工学科", graduation: "2027年2月卒業予定", awards: "2023年度前期から2026年度前期まで、7学期連続で成績優秀賞を受賞。",
-    languages: ["英語：技術文書・APIドキュメントの読解。", "日本語：日本企業でのインターンと大阪大学J-SHIPプログラムで、日常会話や共同活動に使用。", "大学生青少年教育支援事業で、合計294.5時間の学習指導・メンタリングを実施。"],
+    education: ["全南大学 コンピュータ工学科", "2023年3月 - 2027年2月（卒業予定）", "GPA 4.23/4.5（学科首席）", "7学期連続で成績優秀賞"],
+    languages: ["韓国語：母語", "日本語：日常会話と仕事でのやり取りができます。大阪大学で1か月の研修（J-SHIP）を受け、日本の会社でインターンをしました。", "英語：技術文書を読めます。OPIc IM1"],
+    activities: "地域の児童センターで小学生に英語を教えました。合計294.5時間です。",
   },
 };
+
+interface Entry {
+  slug: string;
+  title: string;
+  where: string;
+  text: string;
+}
+
+function Entries({ entries, detail }: { entries: Entry[]; detail: string }) {
+  return (
+    <div className="space-y-9">
+      {entries.map((entry) => (
+        <div key={entry.slug}>
+          <h3 className="text-lg font-bold leading-snug text-stone-950">{entry.title}</h3>
+          <p className="mt-1 text-sm text-stone-600">{entry.where}</p>
+          <p className="mt-3">{entry.text}</p>
+          <Link href={`/projects/${entry.slug}`} className="mt-1 inline-block text-sm text-emerald-800 underline">{detail}</Link>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 export default function InternationalSummary({ locale }: { locale: "en" | "jp" }) {
   const c = copy[locale];
-  return <article lang={locale === "jp" ? "ja" : "en"} className="mx-auto max-w-3xl">
-    <header className="border-b border-stone-300 pb-9"><p className="text-sm text-emerald-800">{locale === "en" ? "English summary" : "日本語ポートフォリオ"}</p><h1 className="mt-4 text-4xl font-bold">{c.name}</h1><p className="mt-6 text-lg leading-8 text-stone-700">{c.intro}</p><div className="mt-6 flex flex-wrap gap-5 text-sm text-emerald-800"><Link href="/" className="underline">한국어</Link><Link href={locale === "en" ? "/jp" : "/en"} className="underline">{locale === "en" ? "日本語" : "English"}</Link><a href="/resume.pdf" className="underline">{c.resume}</a><a href={profile.github} className="underline" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></header>
-    <section className="mt-10"><h2 className="text-2xl font-bold">{c.work}</h2><div className="mt-7">{c.entries.map((e) => <section key={e.slug} className="relative border-l border-stone-300 pb-9 pl-6"><span aria-hidden="true" className="absolute -left-[5px] top-2 h-2.5 w-2.5 rounded-full bg-emerald-800"/><p className="text-sm text-stone-600">{e.period}</p><h3 className="mt-2 text-xl font-semibold">{e.company}</h3><p className="mt-1 text-sm text-emerald-800">{e.role}</p><h4 className="mt-4 font-semibold">{e.title}</h4><p className="mt-2 text-base leading-8 text-stone-700">{e.text}</p><Link href={`/projects/${e.slug}`} className="mt-3 inline-block text-sm text-emerald-800 underline">{c.detail} →</Link></section>)}</div></section>
-    <section className="border-t border-stone-300 py-8"><h2 className="text-2xl font-bold">{c.personal}</h2><div className="mt-6 grid gap-6 sm:grid-cols-2">{c.projects.map((p) => <div key={p.slug}><h3 className="font-semibold">{p.title}</h3><p className="mt-3 text-sm leading-7 text-stone-700">{p.text}</p><Link href={`/projects/${p.slug}`} className="mt-3 inline-block text-sm text-emerald-800 underline">{c.detail} →</Link></div>)}</div></section>
-    <section className="border-t border-stone-300 py-8"><h2 className="text-2xl font-bold">{c.education}</h2><p className="mt-5 font-semibold">{c.school}</p><p className="mt-2 text-sm leading-7">{c.graduation} · GPA {profile.education[0].gpa}</p><p className="mt-2 text-sm leading-7 text-stone-700">{c.awards}</p></section>
-    <section className="border-t border-stone-300 py-8"><h2 className="text-2xl font-bold">{c.language}</h2><ul className="mt-5 list-disc space-y-3 pl-5 text-sm leading-7 text-stone-700">{c.languages.map((s) => <li key={s}>{s}</li>)}</ul></section>
-    <p className="text-xs text-stone-600">{c.updated}: {updatedAt}</p>
-  </article>;
+
+  return (
+    <article lang={locale === "jp" ? "ja" : "en"}>
+      <header className="max-w-3xl pb-12 pt-4">
+        <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">{c.name}</h1>
+        <div className="mt-6 space-y-3 text-lg leading-9 text-stone-700">
+          {c.intro.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+        </div>
+        <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-base text-emerald-800">
+          <a href="/resume.pdf" target="_blank" rel="noopener noreferrer" className="underline">{c.labels.resume}</a>
+          <a href={profile.github} target="_blank" rel="noopener noreferrer" className="underline">GitHub</a>
+          <a href={`mailto:${profile.email}`} className="underline">{profile.email}</a>
+        </div>
+      </header>
+
+      <SectionBlock title={c.labels.work}><Entries entries={c.work} detail={c.labels.detail} /></SectionBlock>
+      <SectionBlock title={c.labels.projects}><Entries entries={c.projects} detail={c.labels.detail} /></SectionBlock>
+      <SectionBlock title={c.labels.education}>
+        <ul>{c.education.map((line) => <li key={line}>{line}</li>)}</ul>
+      </SectionBlock>
+      <SectionBlock title={c.labels.languages}>
+        <ul>{c.languages.map((line) => <li key={line}>{line}</li>)}</ul>
+      </SectionBlock>
+      <SectionBlock title={c.labels.activities}><p>{c.activities}</p></SectionBlock>
+    </article>
+  );
 }
