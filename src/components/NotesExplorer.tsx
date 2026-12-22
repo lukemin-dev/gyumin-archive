@@ -61,7 +61,7 @@ export default function NotesExplorer({ notes }: { notes: Note[] }) {
       </div>}
       <div className="divide-y-0">
         {filteredNotes.map((note) => (
-          <NoteItem key={note.slug} note={note} />
+          <NoteItem key={note.slug} note={note} heading="h2" />
         ))}
       </div>
     </>
