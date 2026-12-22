@@ -217,7 +217,7 @@ CAREER = [
 ]
 
 PROJECTS = [
-    ("창고 화재·이상 징후 감지 시스템", "캡스톤 프로젝트, 팀장", "2026.03 - 2026.07", "https://github.com/lukemin-dev/warehouse-fire-anomaly-monitor", [
+    ("창고 화재·이상 징후 감지 시스템", "캡스톤 프로젝트, 팀장", "2026.03 - 2026.06", "https://github.com/lukemin-dev/warehouse-fire-anomaly-monitor", [
         "라즈베리파이로 가스·불꽃 센서 값을 2초마다 읽어 AWS EC2의 Flask 서버에 저장하고 앱에 그래프와 경고로 표시",
         "정상일 때의 값으로 학습한 IsolationForest로 이상 판정. 라이터 가스를 가까이 댄 시험 100번 중 90번 넘게 감지",
     ]),
