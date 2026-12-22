@@ -128,7 +128,7 @@ def build_styles() -> dict[str, ParagraphStyle]:
             leading=15,
             textColor=TEXT,
             leftIndent=3.6 * mm,
-            bulletFontName="Helvetica",
+            bulletFontName="Nanum",
             bulletFontSize=9,
             bulletIndent=0.4 * mm,
             spaceAfter=0.3 * mm,
