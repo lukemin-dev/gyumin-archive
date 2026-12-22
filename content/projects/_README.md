@@ -16,7 +16,7 @@ solution: "어떻게 해결했는지 적습니다."
 result: "결과가 어떻게 바뀌었는지 적습니다."
 retrospective: "지금 다시 한다면 어떻게 할지 적습니다."
 interviewPoints:
-  - "면접에서 더 이야기할 수 있는 포인트"
+  - "더 이야기할 수 있는 포인트"
 techContext: "사용한 기술과 그 이유를 적습니다."
 shortProblem: "홈 화면 카드에 보일 짧은 문제 설명"
 shortAction: "홈 화면 카드에 보일 짧은 행동 설명"

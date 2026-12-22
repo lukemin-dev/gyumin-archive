@@ -19,7 +19,7 @@ export default async function ProjectDetail({ params }: { params: Promise<{ slug
   return <article className="mx-auto max-w-3xl">
     <Link href="/projects" className="text-sm text-emerald-800 hover:underline">← 프로젝트 목록</Link>
     <header className="mt-8 border-b border-stone-300 pb-8">
-      <p className="text-sm text-stone-600">{p.period} · {p.type}</p>
+      <p className="text-sm text-stone-600"><span className="font-semibold text-emerald-800">{p.type}</span> · {p.period}</p>
       <h1 className="mt-3 text-3xl font-bold leading-tight sm:text-4xl">{p.title}</h1>
       <p className="mt-4 text-lg leading-8 text-stone-600">{p.theme}</p>
       <dl className="mt-6 space-y-3 text-sm leading-7">

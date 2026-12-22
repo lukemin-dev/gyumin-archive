@@ -4,7 +4,7 @@
 
 Cloud, backend, and automation-focused portfolio for Gyumin Lee.
 
-This site organizes projects, internships, activities, courses, and notes around the problems each experience solved. The goal is to show not only finished outputs, but also the reasoning behind the work: what was repeated, what was automated, what was measured, and what can be explained clearly in an interview.
+This site organizes projects, internships, activities, courses, and notes around the problems each experience solved. The goal is to show not only finished outputs, but also the reasoning behind the work: what was repeated, what was automated, and what was measured.
 
 ## Highlights
 
@@ -90,12 +90,8 @@ tags: ["Backend", "DevOps"]
 
 GitHub에서 `Commit changes`를 누르면 Vercel이 자동으로 배포합니다. 보통 1~3분 뒤 [https://gyumin-archive.vercel.app/](https://gyumin-archive.vercel.app/)에서 확인할 수 있습니다.
 
-## 면접 대비 기록
+## 코드 구조 설명
 
-작업 과정과 문제 해결 흐름은 `docs/interview-notes.md`에 정리합니다.  
-다른 저장소에서도 같은 방식으로 정리하려면 `docs/interview-template.md`를 복사해서 사용하면 됩니다.
-
-공개 GitHub 저장소 전체를 면접 관점으로 분류한 자료는 `docs/github-repo-interview-map.md`에서 확인할 수 있습니다.
 폴더별 역할과 Next.js 코드 흐름은 `docs/code-walkthrough.md`에서 확인할 수 있습니다.
 
 ## Verification

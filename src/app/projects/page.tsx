@@ -1,5 +1,6 @@
 import ProjectCard from "@/components/ProjectCard";
 import PageHeader from "@/components/PageHeader";
+import { primaryWork } from "@/data/portfolio";
 import { projects } from "@/lib/content-data";
 
 export const metadata = {
@@ -8,7 +9,7 @@ export const metadata = {
 };
 
 export default function ProjectsPage() {
-  const featured = projects.filter((project) => ["plm-account-recovery", "kitech-vision-plc-validation", "seo-automation"].includes(project.slug));
+  const featured = projects.filter((project) => primaryWork.includes(project.slug));
   const others = projects.filter((project) => !featured.includes(project));
 
   return (
@@ -24,7 +25,7 @@ export default function ProjectsPage() {
           <div className="mb-5">
             <h2 className="text-xl font-bold tracking-tight text-slate-950">인턴 실무</h2>
             <p className="mt-1 text-sm text-stone-600">
-              시스템 연동, 촬영 누락 점검, AI를 활용한 업무 자동화.
+              DB 전환, 시스템 연동, 촬영 누락 점검, AI를 활용한 업무 자동화.
             </p>
           </div>
           <div className="grid gap-x-10 md:grid-cols-2">
