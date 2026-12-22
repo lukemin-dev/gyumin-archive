@@ -55,17 +55,17 @@ export default async function ProjectDetail({ params }: { params: Promise<{ slug
         <dl className="mt-6 space-y-2 text-sm leading-7">
           {project.role && (
             <div className="grid gap-x-4 sm:grid-cols-[5rem_1fr]">
-              <dt className="text-stone-500">맡은 일</dt>
+              <dt className="text-stone-600">맡은 일</dt>
               <dd>{project.role}</dd>
             </div>
           )}
           <div className="grid gap-x-4 sm:grid-cols-[5rem_1fr]">
-            <dt className="text-stone-500">기술</dt>
+            <dt className="text-stone-600">기술</dt>
             <dd>{project.tech.join(", ")}</dd>
           </div>
           {links.length > 0 && (
             <div className="grid gap-x-4 sm:grid-cols-[5rem_1fr]">
-              <dt className="text-stone-500">링크</dt>
+              <dt className="text-stone-600">링크</dt>
               <dd className="flex flex-wrap gap-x-4">
                 {links.map((link) => (
                   <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer" className="text-emerald-800 underline">{link.label}</a>
