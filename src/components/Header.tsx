@@ -20,7 +20,7 @@ export default function Header() {
   const isActive = (href: string) => pathname.startsWith(href);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-stone-300 bg-[#f4f1ea]">
+    <header lang="ko" className="sticky top-0 z-50 border-b border-stone-300 bg-[#f4f1ea]">
       <nav className="mx-auto flex h-16 max-w-5xl items-center justify-between px-5 sm:px-6" aria-label="주요 메뉴">
         <Link href="/" className="text-base font-bold text-stone-950" aria-label="이규민 포트폴리오 첫 화면">
           {profile.name}

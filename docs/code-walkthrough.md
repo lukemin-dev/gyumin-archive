@@ -91,14 +91,18 @@ src/types/        TypeScript 타입
 `src/app` 안의 폴더와 파일이 URL이 됩니다.
 
 ```text
-src/app/page.tsx                -> /
-src/app/about/page.tsx          -> /about
-src/app/projects/page.tsx       -> /projects
-src/app/projects/[slug]/page.tsx -> /projects/:slug
-src/app/notes/page.tsx          -> /notes
-src/app/notes/[slug]/page.tsx   -> /notes/:slug
-src/app/resume/page.tsx         -> /resume
+src/app/(ko)/page.tsx                 -> /
+src/app/(ko)/about/page.tsx           -> /about
+src/app/(ko)/projects/page.tsx        -> /projects
+src/app/(ko)/projects/[slug]/page.tsx -> /projects/:slug
+src/app/(ko)/notes/page.tsx           -> /notes
+src/app/(ko)/notes/[slug]/page.tsx    -> /notes/:slug
+src/app/(ko)/resume/page.tsx          -> /resume
+src/app/en/page.tsx                   -> /en
+src/app/jp/page.tsx                   -> /jp
 ```
+
+괄호로 감싼 `(ko)`는 폴더를 묶기만 하고 주소에는 들어가지 않습니다.
 
 여기서 `[slug]`는 동적 주소입니다.
 
@@ -113,19 +117,19 @@ src/app/resume/page.tsx         -> /resume
 처음에는 아래 순서대로 보는 것이 좋습니다.
 
 ```text
-1. src/app/layout.tsx
-2. src/app/page.tsx
+1. src/components/SiteLayout.tsx
+2. src/app/(ko)/page.tsx
 3. src/data/profile.ts
 4. src/lib/content-data.ts
-5. src/app/projects/page.tsx
-6. src/app/projects/[slug]/page.tsx
+5. src/app/(ko)/projects/page.tsx
+6. src/app/(ko)/projects/[slug]/page.tsx
 7. src/components/ProjectCard.tsx
 8. src/types/index.ts
 ```
 
-## 5. layout.tsx 이해하기
+## 5. 레이아웃 이해하기
 
-`src/app/layout.tsx`는 모든 페이지의 공통 틀입니다.
+`src/components/SiteLayout.tsx`는 모든 페이지의 공통 틀입니다.
 
 ```text
 Header
@@ -144,6 +148,16 @@ Header
 여기서 `children`은 현재 접속한 페이지 내용입니다.
 
 예를 들어 `/projects`로 들어가면 `children` 자리에 `ProjectsPage`가 들어갑니다.
+
+`<html lang>`은 페이지 언어를 브라우저와 화면 낭독기에 알려 줍니다. 레이아웃 하나로는 페이지마다 다르게 적을 수 없어서 언어별로 `layout.tsx`를 두고, 각각 `SiteLayout`에 언어만 넘깁니다.
+
+```text
+src/app/(ko)/layout.tsx  -> <html lang="ko">
+src/app/en/layout.tsx    -> <html lang="en">
+src/app/jp/layout.tsx    -> <html lang="ja">
+```
+
+이렇게 나누면 전체를 감싸는 레이아웃이 없어서, 없는 주소로 들어왔을 때의 404 화면은 `src/app/global-not-found.tsx`가 맡습니다. 언어를 바꾸는 링크를 누르면 페이지를 새로 불러옵니다.
 
 ## 6. Header 이해하기
 
@@ -170,7 +184,7 @@ JP
 ```text
 src/data/*.ts 또는 content/**/*.md
 -> src/lib/content-data.ts
--> src/app/*/page.tsx
+-> src/app/(ko)/*/page.tsx
 -> src/components/*
 -> 화면
 ```
@@ -181,7 +195,7 @@ src/data/*.ts 또는 content/**/*.md
 content/projects/*.md
 src/data/projects.ts
 -> src/lib/content-data.ts의 projects
--> src/app/projects/page.tsx
+-> src/app/(ko)/projects/page.tsx
 -> ProjectCard 컴포넌트
 -> /projects 화면
 ```
@@ -273,7 +287,7 @@ Markdown 파일을 `Project` 타입 데이터로 바꿉니다.
 
 ## 11. 프로젝트 목록 페이지 흐름
 
-`src/app/projects/page.tsx`는 `/projects` 화면입니다.
+`src/app/(ko)/projects/page.tsx`는 `/projects` 화면입니다.
 
 흐름은 단순합니다.
 
@@ -287,7 +301,7 @@ projects 가져오기
 
 ## 12. 프로젝트 상세 페이지 흐름
 
-`src/app/projects/[slug]/page.tsx`는 프로젝트 상세 페이지입니다.
+`src/app/(ko)/projects/[slug]/page.tsx`는 프로젝트 상세 페이지입니다.
 
 흐름은 아래와 같습니다.
 
@@ -356,8 +370,8 @@ result
 노트 추가 -> content/notes/*.md
 활동 추가 -> content/activities/*.md
 상단 메뉴 변경 -> src/components/Header.tsx
-메인 화면 변경 -> src/app/page.tsx
-전체 레이아웃 변경 -> src/app/layout.tsx
+메인 화면 변경 -> src/app/(ko)/page.tsx
+전체 레이아웃 변경 -> src/components/SiteLayout.tsx
 이력서 변경 -> scripts/generate_resume.py
 ```
 
@@ -392,7 +406,7 @@ npm run build
 아래 질문에 답할 수 있으면 큰 흐름은 잡은 것입니다.
 
 1. `src/app` 폴더가 URL과 어떤 관계가 있는가?
-2. `layout.tsx`의 `children`은 무엇인가?
+2. `SiteLayout`의 `children`은 무엇인가?
 3. `src/data`와 `content`는 어떤 차이가 있는가?
 4. Markdown 파일은 어떻게 페이지 데이터가 되는가?
 5. `content-data.ts`는 왜 필요한가?

@@ -133,7 +133,7 @@ export default function InternationalSummary({ locale }: { locale: "en" | "jp" }
   const c = copy[locale];
 
   return (
-    <article lang={locale === "jp" ? "ja" : "en"}>
+    <article>
       <header className="max-w-3xl pb-12 pt-4">
         <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">{c.name}</h1>
         <div className="mt-6 space-y-3 text-lg leading-9 text-stone-700">
