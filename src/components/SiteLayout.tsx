@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import "./globals.css";
+import "@/app/globals.css";
 
 const siteUrl = "https://gyumin-archive.vercel.app";
 const siteTitle = "이규민 포트폴리오";
 const siteDescription =
   "금호타이어, 한국생산기술연구원, 일본 Crosslink에서 인턴으로 한 일과 수업·개인 프로젝트를 정리했습니다.";
+const siteImage = { url: "/opengraph-image.png", type: "image/png", width: 1200, height: 630, alt: siteTitle };
 
-export const metadata: Metadata = {
+export const siteMetadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: siteTitle,
   description: siteDescription,
@@ -34,11 +35,13 @@ export const metadata: Metadata = {
     siteName: siteTitle,
     locale: "ko_KR",
     type: "website",
+    images: [siteImage],
   },
   twitter: {
     card: "summary_large_image",
     title: siteTitle,
     description: siteDescription,
+    images: [siteImage],
   },
   robots: {
     index: true,
@@ -75,19 +78,22 @@ const structuredData = {
   ],
 };
 
-export default function RootLayout({
+// 언어마다 있는 루트 레이아웃(src/app/(ko), en, jp)이 함께 쓰는 틀입니다.
+export default function SiteLayout({
+  lang,
   children,
 }: Readonly<{
+  lang: "ko" | "en" | "ja";
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="ko" className="h-full antialiased" data-scroll-behavior="smooth">
+    <html lang={lang} className="h-full antialiased" data-scroll-behavior="smooth">
       <body className="min-h-full flex flex-col">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
-        <a href="#main-content" className="skip-link">
+        <a href="#main-content" lang="ko" className="skip-link">
           본문으로 바로가기
         </a>
         <Header />

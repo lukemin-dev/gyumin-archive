@@ -13,7 +13,7 @@ npm install
 npm run dev
 ```
 
-브라우저에서 `http://localhost:3000`을 엽니다. 커밋하기 전에는 `npm run lint`, `npm test`, `npm run build`를 돌립니다.
+브라우저에서 `http://localhost:3000`을 엽니다. 커밋하기 전에는 `npm run lint`, `npm run build`, `npm test`를 돌립니다. 테스트에는 빌드한 HTML을 확인하는 것도 있어서 빌드를 먼저 합니다.
 
 ## 내용 고치기
 
