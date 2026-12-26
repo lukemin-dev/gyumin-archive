@@ -30,3 +30,26 @@ test("제목은 h1 하나로 시작하고 단계를 건너뛰지 않습니다", 
     });
   }
 });
+
+test("대표 주소(canonical)와 og:url이 그 페이지의 주소입니다", () => {
+  for (const { file, html } of pages.filter(({ file }) => file !== "_not-found.html")) {
+    // 한글 파일 이름은 주소에서 인코딩됩니다.
+    const address = `https://gyumin-archive.vercel.app/${encodeURI(file.replace(/\.html$/, ""))}`.replace(/\/index$/, "");
+
+    assert.equal(html.match(/<link rel="canonical" href="([^"]*)"/)?.[1], address, file);
+    assert.equal(html.match(/<meta property="og:url" content="([^"]*)"/)?.[1], address, file);
+  }
+});
+
+test("다른 언어 주소는 한국어, 영어, 일본어 첫 화면에만 있고 서로를 가리킵니다", () => {
+  const home = "https://gyumin-archive.vercel.app";
+
+  for (const { file, html } of pages.filter(({ file }) => file !== "_not-found.html")) {
+    const languages = [...html.matchAll(/<link rel="alternate" hrefLang="([^"]*)" href="([^"]*)"/g)].map((match) => match.slice(1));
+    const expected = ["index.html", "en.html", "jp.html"].includes(file)
+      ? [["ko-KR", home], ["en-US", `${home}/en`], ["ja-JP", `${home}/jp`]]
+      : [];
+
+    assert.deepEqual(languages, expected, file);
+  }
+});

@@ -17,12 +17,8 @@ export const siteMetadata: Metadata = {
   authors: [{ name: "이규민", url: siteUrl }],
   creator: "이규민",
   alternates: {
-    canonical: "/",
-    languages: {
-      "ko-KR": "/",
-      "en-US": "/en",
-      "ja-JP": "/jp",
-    },
+    // "./"는 지금 페이지의 주소입니다. "/"로 두면 모든 페이지의 대표 주소가 첫 화면이 됩니다.
+    canonical: "./",
     types: {
       "application/rss+xml": "/feed.xml",
     },
@@ -31,7 +27,7 @@ export const siteMetadata: Metadata = {
   openGraph: {
     title: siteTitle,
     description: siteDescription,
-    url: "/",
+    url: "./",
     siteName: siteTitle,
     locale: "ko_KR",
     type: "website",
@@ -49,6 +45,16 @@ export const siteMetadata: Metadata = {
   },
   verification: {
     google: "BQ413X8nbm4_arZBeDcGxtp7xi-pVK_WhRVhGZvvmm4",
+  },
+};
+
+// 같은 내용을 다른 언어로 볼 수 있는 페이지는 /, /en, /jp뿐이라 이 셋에만 씁니다.
+export const homeAlternates: Metadata["alternates"] = {
+  ...siteMetadata.alternates,
+  languages: {
+    "ko-KR": "/",
+    "en-US": "/en",
+    "ja-JP": "/jp",
   },
 };
 

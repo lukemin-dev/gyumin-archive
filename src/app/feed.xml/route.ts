@@ -14,14 +14,14 @@ function escapeXml(value: string) {
 export function GET() {
   const items = notes
     .map((note) => {
-      const url = `${siteUrl}/notes/${note.slug}`;
+      const url = `${siteUrl}/notes/${encodeURIComponent(note.slug)}`;
 
       return `
         <item>
           <title>${escapeXml(note.title)}</title>
           <link>${url}</link>
-          <guid>${url}</guid>
-          <pubDate>${new Date(note.date).toUTCString()}</pubDate>
+          <guid>${url}</guid>${note.date && `
+          <pubDate>${new Date(note.date).toUTCString()}</pubDate>`}
           <description>${escapeXml(note.summary)}</description>
         </item>`;
     })
