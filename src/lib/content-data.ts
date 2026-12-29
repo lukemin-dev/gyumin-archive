@@ -131,8 +131,9 @@ function booleanValue(frontmatter: Frontmatter, key: string, fallback = false) {
   return typeof value === "boolean" ? value : fallback;
 }
 
+// %, #, ?는 주소에서 다른 뜻으로 쓰입니다. 그대로 두면 목록에서 눌러도 페이지가 열리지 않아 -로 바꿉니다.
 function slugFromFile(filePath: string) {
-  return path.basename(filePath, ".md");
+  return path.basename(filePath, ".md").replace(/[%#?]/g, "-");
 }
 
 function markdownNotes(): Note[] {

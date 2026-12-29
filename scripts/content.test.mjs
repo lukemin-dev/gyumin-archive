@@ -38,7 +38,7 @@ function write(file, frontmatter, content = "본문") {
 
 write("notes/한글-파일.md", 'title: "한글 파일 이름"\ndate: "2026-06-11"');
 write("projects/한글-프로젝트.md", 'title: "한글 프로젝트"\nperiod: "2026"');
-write("notes/100%-완료.md", 'title: "퍼센트가 있는 파일 이름"\ndate: "2026-06-11"');
+write("notes/100%-C#.md", 'title: "주소에 쓸 수 없는 글자가 있는 이름"\ndate: "2026-06-11"');
 write("notes/dots.md", 'title: "점으로 적은 날짜"\ndate: "2027.01.05"');
 write("notes/hyphens.md", 'title: "하이픈으로 적은 날짜"\ndate: "2027-03-02"');
 write("notes/korean-date.md", 'title: "한글로 적은 날짜"\ndate: "2027년 2월 3일"');
@@ -67,8 +67,8 @@ test("파일 이름이 한글이어도 페이지가 열립니다", async () => {
   assert.equal((await projectPage.generateMetadata(params("한글-프로젝트"))).title, "한글 프로젝트 | 이규민");
 });
 
-test("파일 이름에 %가 있어도 메타데이터를 만들다가 빌드가 멈추지 않습니다", async () => {
-  assert.equal((await notePage.generateMetadata(params("100%-완료"))).title, "퍼센트가 있는 파일 이름 | 이규민");
+test("파일 이름의 %, #, ?는 주소에서 -로 바꿉니다", async () => {
+  assert.equal((await notePage.generateMetadata(params("100--C-"))).title, "주소에 쓸 수 없는 글자가 있는 이름 | 이규민");
 });
 
 test("사이트맵과 RSS의 주소는 인코딩합니다", async () => {
