@@ -134,6 +134,7 @@ export default function MarkdownBody({ content }: MarkdownBodyProps) {
     }
 
     if (/^\d+\.\s/.test(line)) {
+      const start = parseInt(line, 10);
       const items: string[] = [];
 
       while (index < lines.length && /^\d+\.\s/.test(lines[index].trim())) {
@@ -144,6 +145,7 @@ export default function MarkdownBody({ content }: MarkdownBodyProps) {
       blocks.push(
         <ol
           key={blocks.length}
+          start={start}
           className="list-decimal space-y-1 pl-5 text-base leading-8 text-stone-700"
         >
           {items.map((item) => (

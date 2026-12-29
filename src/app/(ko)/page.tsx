@@ -1,9 +1,12 @@
 import Link from "next/link";
 import NoteItem from "@/components/NoteItem";
 import ProjectCard from "@/components/ProjectCard";
+import { homeAlternates } from "@/components/SiteLayout";
 import { internshipWork } from "@/data/portfolio";
 import { profile } from "@/data/profile";
 import { notes, projects } from "@/lib/content-data";
+
+export const metadata = { alternates: homeAlternates };
 
 const pick = (slugs: string[]) =>
   slugs.flatMap((slug) => projects.filter((project) => project.slug === slug));

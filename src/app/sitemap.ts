@@ -24,14 +24,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
 
   const projectRoutes = projects.map((project) => ({
-    url: `${baseUrl}/projects/${project.slug}`,
+    url: `${baseUrl}/projects/${encodeURIComponent(project.slug)}`,
     lastModified: new Date(),
     changeFrequency: "monthly" as const,
     priority: 0.6,
   }));
 
   const noteRoutes = notes.map((note) => ({
-    url: `${baseUrl}/notes/${note.slug}`,
+    url: `${baseUrl}/notes/${encodeURIComponent(note.slug)}`,
     lastModified: note.date ? new Date(note.date) : new Date(),
     changeFrequency: "monthly" as const,
     priority: 0.5,

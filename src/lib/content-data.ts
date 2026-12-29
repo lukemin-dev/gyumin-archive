@@ -105,6 +105,13 @@ function stringValue(frontmatter: Frontmatter, key: string, fallback = "") {
   return typeof value === "string" ? value : fallback;
 }
 
+// 2026.06.11이나 2026.06처럼 적은 날짜도 2026-06-11, 2026-06으로 맞춥니다. 날짜로 읽을 수 없으면 비워 둡니다.
+function dateValue(frontmatter: Frontmatter, key: string) {
+  const match = stringValue(frontmatter, key).match(/^(\d{4})\D+(\d{1,2})(?:\D+(\d{1,2}))?/);
+  const date = match ? match.slice(1).filter(Boolean).map((part) => part.padStart(2, "0")).join("-") : "";
+  return Number.isNaN(Date.parse(date)) ? "" : date;
+}
+
 function arrayValue(frontmatter: Frontmatter, key: string, fallback: string[] = []) {
   const value = frontmatter[key];
 
@@ -124,8 +131,9 @@ function booleanValue(frontmatter: Frontmatter, key: string, fallback = false) {
   return typeof value === "boolean" ? value : fallback;
 }
 
+// %, #, ?는 주소에서 다른 뜻으로 쓰입니다. 그대로 두면 목록에서 눌러도 페이지가 열리지 않아 -로 바꿉니다.
 function slugFromFile(filePath: string) {
-  return path.basename(filePath, ".md");
+  return path.basename(filePath, ".md").replace(/[%#?]/g, "-");
 }
 
 function markdownNotes(): Note[] {
@@ -137,7 +145,7 @@ function markdownNotes(): Note[] {
     return {
       slug: stringValue(frontmatter, "slug", slugFromFile(filePath)),
       title: stringValue(frontmatter, "title", slugFromFile(filePath)),
-      date: stringValue(frontmatter, "date"),
+      date: dateValue(frontmatter, "date"),
       summary: stringValue(
         frontmatter,
         "summary",

@@ -20,12 +20,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return {
     title: `${note.title} | 이규민`,
     description: note.summary,
-    alternates: { canonical: `/notes/${note.slug}` },
     openGraph: {
       type: "article",
       title: note.title,
       description: note.summary,
-      url: `/notes/${note.slug}`,
+      url: "./",
       publishedTime: note.date,
       authors: ["이규민"],
       tags: note.tags,
@@ -36,7 +35,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 }
 
 export default async function NoteDetailPage({ params }: { params: Promise<{ slug: string }> }) {
-  const { slug } = await params;
+  const slug = decodeURIComponent((await params).slug);
   const note = notes.find((item) => item.slug === slug);
 
   if (!note) {
@@ -56,7 +55,7 @@ export default async function NoteDetailPage({ params }: { params: Promise<{ slu
 
   return (
     <article className="mx-auto max-w-3xl">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replaceAll("<", "\\u003c") }} />
       <Link href="/notes" className="text-sm text-stone-600 hover:underline">기술 노트 목록</Link>
 
       <header className="mb-8 mt-6 border-b border-stone-300 pb-8">
