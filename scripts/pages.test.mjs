@@ -33,8 +33,9 @@ test("제목은 h1 하나로 시작하고 단계를 건너뛰지 않습니다", 
 
 test("대표 주소(canonical)와 og:url이 그 페이지의 주소입니다", () => {
   for (const { file, html } of pages.filter(({ file }) => file !== "_not-found.html")) {
-    // 한글 파일 이름은 주소에서 인코딩됩니다.
-    const address = `https://gyumin-archive.vercel.app/${encodeURI(file.replace(/\.html$/, ""))}`.replace(/\/index$/, "");
+    // 한글이나 C++ 같은 파일 이름은 주소에서 인코딩됩니다.
+    const route = file.replace(/\.html$/, "").split("/").map(encodeURIComponent).join("/");
+    const address = `https://gyumin-archive.vercel.app/${route}`.replace(/\/index$/, "");
 
     assert.equal(html.match(/<link rel="canonical" href="([^"]*)"/)?.[1], address, file);
     assert.equal(html.match(/<meta property="og:url" content="([^"]*)"/)?.[1], address, file);

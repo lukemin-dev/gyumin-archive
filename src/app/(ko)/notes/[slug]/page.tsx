@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       type: "article",
       title: note.title,
       description: note.summary,
-      url: `/notes/${note.slug}`,
+      url: "./",
       publishedTime: note.date,
       authors: ["이규민"],
       tags: note.tags,
