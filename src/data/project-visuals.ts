@@ -7,8 +7,9 @@ export interface ProjectVisual {
   kind: "diagram" | "photo" | "screen";
 }
 
+// main으로 두면 같은 이름의 그림을 바꿨을 때 한동안 예전 그림이 나옵니다. 그래서 커밋을 정해 둡니다.
 const warehouseAssets =
-  "https://raw.githubusercontent.com/lukemin-dev/warehouse-fire-anomaly-monitor/main/assets";
+  "https://raw.githubusercontent.com/lukemin-dev/warehouse-fire-anomaly-monitor/2ccf4d708786d2aeca584e601207aa84632e3634/assets";
 
 // 프로젝트 카드에 쓰는 이미지. 파일 이름은 프로젝트 slug와 같습니다.
 const projectCovers: Record<string, string> = {
