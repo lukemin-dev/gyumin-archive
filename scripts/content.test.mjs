@@ -5,7 +5,7 @@ import { registerHooks } from "node:module";
 import os from "node:os";
 import path from "node:path";
 import { after, test } from "node:test";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import ts from "typescript";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -15,7 +15,7 @@ registerHooks({
   resolve(specifier, context, nextResolve) {
     if (specifier.startsWith("@/")) {
       const file = [".ts", ".tsx"].map((ext) => path.join(root, "src", specifier.slice(2) + ext)).find(fs.existsSync);
-      return nextResolve(file, context);
+      return nextResolve(pathToFileURL(file).href, context);
     }
     return nextResolve(/^next\/[\w-]+$/.test(specifier) ? `${specifier}.js` : specifier, context);
   },
@@ -29,7 +29,10 @@ registerHooks({
 });
 
 const folder = fs.mkdtempSync(path.join(os.tmpdir(), "gyumin-archive-"));
-after(() => fs.rmSync(folder, { recursive: true }));
+after(() => {
+  process.chdir(root);
+  fs.rmSync(folder, { recursive: true });
+});
 
 function write(file, frontmatter, content = "본문") {
   fs.mkdirSync(path.dirname(path.join(folder, "content", file)), { recursive: true });
