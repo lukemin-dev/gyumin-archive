@@ -44,7 +44,7 @@ export default function Home() {
           <Link href="/projects" className="text-sm text-emerald-800 hover:underline">전체 보기</Link>
         </div>
         <div className="grid gap-x-10 md:grid-cols-2">
-          {pick(["warehouse-fire-anomaly-monitor", "java-socket"]).map((project) => <ProjectCard key={project.slug} project={project} />)}
+          {pick(["warehouse-fire-anomaly-monitor", "semiconductor-manufacturing-ai", "java-socket", "harness-studio"]).map((project) => <ProjectCard key={project.slug} project={project} />)}
         </div>
       </section>
 

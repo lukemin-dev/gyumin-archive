@@ -120,6 +120,29 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "semiconductor-manufacturing-ai",
+    title: "반도체 공정 데이터로 불량 찾기",
+    org: "개인 프로젝트",
+    period: "2026.09",
+    summary: "공개된 반도체 센서 데이터로 불량을 찾는 모델을 학습하고, 예측과 경보를 DB에 저장해 다시 볼 수 있게 했습니다.",
+    tech: ["Python", "scikit-learn", "XGBoost", "FastAPI", "PostgreSQL", "Streamlit", "Docker"],
+    background: "UCI에 공개된 SECOM 데이터로 불량을 얼마나 찾을 수 있는지 해 봤습니다. 실제 공장에서 쓴 것은 아닙니다. 1,567건 중 불량이 104건뿐이라, 전부 정상이라고 답해도 정확도가 93.4%입니다. 그래서 정확도 대신 불량을 얼마나 찾았는지와 경보가 얼마나 맞았는지를 봤습니다. AI 코딩 도구를 함께 써서 만들었습니다.",
+    work: [
+      "모델 8개를 비교하고 교차검증 점수로 하나를 선택",
+      "경보가 전체의 30%를 넘지 않는 선에서 경보 기준 결정",
+      "예측하고 입력, 결과, 경보를 PostgreSQL에 저장하는 API",
+      "점수에 영향을 준 변수 5개와 지난 이력을 보여 주는 화면",
+      "테스트 작성과 GitHub Actions 연결",
+    ],
+    process: [
+      "맨 처음 코드는 테스트 결과를 보고 모델을 골랐습니다. 그러면 점수가 실제보다 좋게 나올 수 있어서 없앴습니다. 그다음에는 불량이 26건뿐인 검증 데이터 하나로 골랐는데, 그 모델은 테스트에서 불량 26건 중 7건만 찾았습니다. 그래서 학습 데이터를 다섯으로 나눠 검증하는 일을 세 번 반복한 뒤 고르게 바꿨습니다.",
+      "예측할 때마다 변수를 하나씩 학습 데이터의 중앙값으로 바꿔 보고, 점수가 많이 달라지는 변수를 보여 줍니다. 변수 이름이 가려진 데이터라 그 변수가 불량의 실제 원인이라고 말할 수는 없습니다.",
+    ],
+    result: "고른 모델은 테스트 데이터의 불량 26건 중 18건을 찾았고, 잘못 울린 경보가 82건이었습니다. 데이터를 시간순으로 나눠 다시 학습하고 평가하면 17건 중 7건으로 떨어지고, 잘못 울린 경보는 106건이었습니다.",
+    regret: "테스트 데이터는 첫 버전을 만들 때 이미 본 것이라, 처음 보는 데이터로 검증했다고 말할 수는 없습니다. 다른 시기나 다른 공장의 데이터로도 확인하지 못했습니다.",
+    githubUrl: "https://github.com/lukemin-dev/semiconductor-manufacturing-ai",
+  },
+  {
     slug: "java-socket",
     title: "Java Socket 채팅 서버",
     org: "수업 프로젝트",
@@ -130,7 +153,7 @@ export const projects: Project[] = [
     work: [
       "메시지 앞에 길이를 붙여 보내고, 그 길이만큼 다 받은 뒤 처리",
       "접속, 메시지, 종료 로그의 형식 통일",
-      "단위 테스트 3개 작성",
+      "메시지 형식과 서버 동작 테스트 작성",
     ],
     process: [
       "TCP는 보낸 단위 그대로 도착한다고 보장하지 않습니다. 한 번 보낸 메시지가 두 번에 나뉘어 올 수 있는데, 받은 만큼만 바로 처리하니 깨졌던 것입니다. 메시지 앞에 4바이트로 길이를 적고, 그만큼 모일 때까지 기다리게 바꿨습니다.",
@@ -165,6 +188,32 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "harness-studio",
+    title: "Harness Studio",
+    org: "개인 프로젝트",
+    period: "2026.10 - 2026.12",
+    summary: "Codex나 Claude Code에 코드 수정을 맡기고, 테스트와 다른 AI의 검수까지 거친 결과를 확인하는 프로그램입니다.",
+    tech: ["Python", "SQLite", "JavaScript", "Git", "Codex CLI", "Claude Code"],
+    background: "AI에 코드 수정을 맡기면 제대로 고쳤는지 따로 확인해야 합니다. 그 확인을 정해 둔 순서대로 거치게 하고, 결과를 한 화면에서 보게 했습니다. 내 컴퓨터에서 혼자 쓰는 도구이고, 작업은 한 번에 하나만 실행합니다. AI 코딩 도구를 함께 써서 만들었습니다.",
+    work: [
+      "원본 저장소는 그대로 두고, 따로 만든 작업 폴더(git worktree)에서 수정",
+      "미리 적어 둔 테스트 명령 실행",
+      "검수 담당 AI를 읽기 전용으로 따로 실행",
+      "테스트나 검수에서 걸리면 최대 3번까지 다시 수정",
+      "바뀐 내용, 테스트 결과, 검수 의견을 한 화면에 표시",
+    ],
+    process: [
+      "다시 고치기 시작했는데 앞에서 한 테스트와 검수 결과가 남아 있는 문제가 있었습니다. 새로 시도할 때마다 지우게 했습니다. 검수가 끝나는 순간에 중단을 누르면 완료로 끝날 수도 있어서, 중단을 먼저 처리하게 했습니다. 둘 다 먼저 재현해 보고 고쳤습니다.",
+      "검수까지 통과해도 병합이나 push는 하지 않습니다. 결과를 보고 직접 합칩니다.",
+    ],
+    result: "2026년 10월 Windows에서 실제 Codex로 작은 계산기 샘플에 설명 한 줄을 추가해 봤고, 테스트와 검수를 통과했습니다. Claude Code는 정해 둔 답변을 돌려주며 수정부터 검수까지 확인했습니다.",
+    regret: "Claude는 실제 모델로 아직 돌려 보지 않았습니다. 큰 저장소에서 오래 돌려 보지도 않았습니다.",
+    githubUrl: "https://github.com/lukemin-dev/harness-studio",
+    links: [
+      { label: "Codex 실행 기록", href: "https://github.com/lukemin-dev/harness-studio/blob/main/docs/END-TO-END-VALIDATION.md" },
+    ],
+  },
+  {
     slug: "file-organizer-agent",
     title: "File Organizer Agent",
     org: "개인 프로젝트",
@@ -190,7 +239,7 @@ export const projects: Project[] = [
     title: "Crypto Entry Guard",
     org: "개인 프로젝트",
     period: "2026",
-    summary: "코인 선물에 들어가기 전에 볼 지표를 한 화면에 모은 크롬 확장 프로그램입니다. 신호가 엇갈리면 들어가지 말라고 알려 줍니다.",
+    summary: "코인 선물에 들어가기 전에 볼 지표를 한 화면에 모은 크롬 확장 프로그램입니다. 횡보장이거나 변동성이 너무 크면 들어가지 말라고 알려 줍니다.",
     tech: ["JavaScript", "Chrome Extension", "Binance API", "Upbit API", "Bithumb API"],
     background: "차트와 거래소를 여러 개 띄워 놓고 보다 보면 확인할 걸 빠뜨리거나, 애매한 자리에서 급하게 들어가는 일이 많았습니다.",
     work: [
@@ -200,10 +249,10 @@ export const projects: Project[] = [
       "최근 데이터로 간단한 백테스트",
     ],
     process: [
-      "지표 하나만 보면 횡보장에서 신호가 계속 뒤집혔습니다. ADX로 횡보장을 걸러내고, 롱과 숏 점수가 비슷하면 진입하지 말라고 표시하게 했습니다.",
+      "지표 하나만 보면 횡보장에서 신호가 계속 뒤집혔습니다. ADX로 횡보장을 걸러내고, 롱과 숏 점수가 비슷하면 기다리라고 표시하게 했습니다.",
     ],
     result: "여러 사이트를 오가며 보던 것을 확장 프로그램 한 화면에서 확인합니다.",
-    regret: "백테스트에 수수료와 슬리피지가 제대로 반영되지 않아 참고용으로만 봅니다.",
+    regret: "백테스트에 수수료와 슬리피지를 넣지 않아 참고용으로만 봅니다.",
     githubUrl: "https://github.com/lukemin-dev/crypto-entry-guard",
   },
   {

@@ -22,6 +22,8 @@ const projectCovers: Record<string, string> = {
   "file-organizer-agent": "/projects/covers/file-organizer-agent.svg",
   "crypto-entry-guard": "/projects/covers/crypto-entry-guard.svg",
   "java-socket": "/projects/covers/java-socket.svg",
+  "semiconductor-manufacturing-ai": "/projects/covers/semiconductor-manufacturing-ai.svg",
+  "harness-studio": "/projects/covers/harness-studio.svg",
 };
 
 export const projectVisuals: Record<string, ProjectVisual[]> = {
@@ -44,9 +46,17 @@ export const projectVisuals: Record<string, ProjectVisual[]> = {
   "warehouse-fire-anomaly-monitor": [
     { src: `${warehouseAssets}/photos/sensors-1.jpg`, alt: "전선을 연결한 불꽃 센서와 가스 센서", caption: "불꽃 센서(왼쪽)와 가스 센서(오른쪽). 아날로그 출력을 연결하기 전 사진입니다.", width: 1920, height: 1080, kind: "photo" },
     { src: "/projects/warehouse-monitor-architecture.svg", alt: "센서 값이 라즈베리파이와 서버를 거쳐 앱에 표시되는 순서", caption: "센서 값이 앱에 보이기까지의 순서", width: 800, height: 440, kind: "diagram" },
-    { src: `${warehouseAssets}/screenshots/mobile-graph.jpg`, alt: "센서 상태를 보여 주는 앱 첫 화면", caption: "앱 첫 화면", width: 1080, height: 2340, kind: "screen" },
-    { src: `${warehouseAssets}/screenshots/mobile-dashboard.jpg`, alt: "가스와 불꽃 센서 값을 그린 실시간 그래프", caption: "실시간 그래프", width: 1080, height: 2340, kind: "screen" },
+    { src: `${warehouseAssets}/screenshots/mobile-dashboard.jpg`, alt: "센서 상태를 보여 주는 앱 첫 화면", caption: "앱 첫 화면", width: 1080, height: 2340, kind: "screen" },
+    { src: `${warehouseAssets}/screenshots/mobile-graph.jpg`, alt: "가스와 불꽃 센서 값을 그린 실시간 그래프", caption: "실시간 그래프", width: 1080, height: 2340, kind: "screen" },
     { src: `${warehouseAssets}/screenshots/mobile-alerts.jpg`, alt: "화재와 가스 경고가 쌓인 경고 이력 화면", caption: "경고 이력", width: 1080, height: 2340, kind: "screen" },
+  ],
+  "semiconductor-manufacturing-ai": [
+    { src: "/projects/covers/semiconductor-manufacturing-ai.svg", alt: "1,567건 중 불량 104건, 테스트에서는 26건 중 18건, 시간순으로 나누면 17건 중 7건을 찾은 결과", caption: "칸 하나가 불량 한 건이고, 색칠한 칸이 찾은 불량입니다.", width: 800, height: 440, kind: "diagram" },
+    { src: "https://raw.githubusercontent.com/lukemin-dev/semiconductor-manufacturing-ai/main/docs/dashboard.png", alt: "테스트 점수가 위에 있고 샘플을 골라 예측하는 화면", caption: "샘플을 골라 예측하는 화면. 위의 점수는 테스트 데이터로 계산한 값입니다.", width: 1280, height: 720, kind: "photo" },
+  ],
+  "harness-studio": [
+    { src: "/projects/covers/harness-studio.svg", alt: "경로 확인, 수정, 자동 검사, 독립 검수 순서와 걸리면 다시 수정하는 흐름", caption: "테스트나 검수에서 걸리면 수정부터 다시 합니다.", width: 800, height: 440, kind: "diagram" },
+    { src: "https://raw.githubusercontent.com/lukemin-dev/harness-studio/main/docs/demo-run.png", alt: "네 단계가 끝난 데모의 실행 로그 화면", caption: "데모를 실행한 화면. 단계만 보여 주고 AI를 부르거나 코드를 고치지는 않습니다.", width: 1650, height: 1071, kind: "photo" },
   ],
   "backend-interview-tracker": [
     { src: "/projects/backend-tracker-architecture.svg", alt: "Controller, Service, Repository를 거쳐 질문을 조회하는 구조", caption: "요청이 처리되는 순서", width: 800, height: 440, kind: "diagram" },
